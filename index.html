@@ -7,1607 +7,1476 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-/* ── Reset & Base ─────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0b0f1a;
-  --surface:#111827;
-  --surface2:#1a2235;
-  --surface3:#1f2d44;
-  --border:#1e3050;
-  --border2:#2a4166;
-  --accent:#00d4ff;
-  --accent2:#0099cc;
-  --accent-glow:rgba(0,212,255,0.15);
-  --orange:#ff6b2b;
-  --orange-glow:rgba(255,107,43,0.15);
-  --green:#00e5a0;
-  --green-glow:rgba(0,229,160,0.12);
-  --red:#ff4466;
-  --yellow:#ffd166;
-  --text:#e8f0fe;
-  --text2:#8da8c8;
-  --text3:#4a6480;
-  --font-head:'Syne',sans-serif;
-  --font-mono:'DM Mono',monospace;
-  --font-body:'DM Sans',sans-serif;
-  --radius:10px;
-  --radius-lg:16px;
+  --bg:#0b0f1a;--surface:#111827;--surface2:#1a2235;--surface3:#1f2d44;
+  --border:#1e3050;--border2:#2a4166;
+  --accent:#00d4ff;--accent2:#0099cc;--accent-glow:rgba(0,212,255,0.15);
+  --orange:#ff6b2b;--orange-glow:rgba(255,107,43,0.15);
+  --green:#00e5a0;--green-glow:rgba(0,229,160,0.12);
+  --purple:#a78bfa;--purple-glow:rgba(167,139,250,0.15);
+  --red:#ff4466;--yellow:#ffd166;
+  --text:#e8f0fe;--text2:#8da8c8;--text3:#4a6480;
+  --font-head:'Syne',sans-serif;--font-mono:'DM Mono',monospace;--font-body:'DM Sans',sans-serif;
+  --radius:10px;--radius-lg:16px;
 }
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font-body);
-  font-size:14px;
-  line-height:1.6;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-
-/* ── Background grid ──────────────────────────────────────────────── */
-body::before{
-  content:'';
-  position:fixed;inset:0;
-  background-image:
-    linear-gradient(var(--border) 1px,transparent 1px),
-    linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:40px 40px;
-  opacity:.25;
-  pointer-events:none;
-  z-index:0;
-}
-body::after{
-  content:'';
-  position:fixed;
-  top:-40%;left:-20%;
-  width:80%;height:80%;
-  background:radial-gradient(ellipse,rgba(0,212,255,.06) 0%,transparent 70%);
-  pointer-events:none;z-index:0;
-}
-
-/* ── Layout ───────────────────────────────────────────────────────── */
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.25;pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;top:-40%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse,rgba(0,212,255,.06) 0%,transparent 70%);pointer-events:none;z-index:0;}
 .shell{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 80px;}
-
-/* ── Header ───────────────────────────────────────────────────────── */
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:28px 0 24px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:36px;
-}
+header{display:flex;align-items:center;justify-content:space-between;padding:28px 0 24px;border-bottom:1px solid var(--border);margin-bottom:36px;}
 .logo{display:flex;align-items:center;gap:14px;}
-.logo-icon{
-  width:40px;height:40px;border-radius:10px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  display:flex;align-items:center;justify-content:center;
-  font-size:18px;box-shadow:0 0 20px var(--accent-glow);
-}
+.logo-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px var(--accent-glow);}
 .logo-text h1{font-family:var(--font-head);font-size:18px;font-weight:800;letter-spacing:-.3px;}
 .logo-text span{font-size:11px;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;}
-.header-badge{
-  font-family:var(--font-mono);font-size:11px;
-  background:var(--surface2);border:1px solid var(--border2);
-  color:var(--accent);padding:5px 12px;border-radius:20px;
-}
-
-/* ── Steps nav ────────────────────────────────────────────────────── */
-.steps-nav{
-  display:flex;gap:0;margin-bottom:32px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);overflow:hidden;
-}
-.step-btn{
-  flex:1;display:flex;flex-direction:column;align-items:center;
-  gap:4px;padding:14px 10px;
-  background:none;border:none;cursor:pointer;
-  font-family:var(--font-body);
-  color:var(--text3);
-  border-right:1px solid var(--border);
-  transition:all .2s;position:relative;
-}
+.header-badge{font-family:var(--font-mono);font-size:11px;background:var(--surface2);border:1px solid var(--border2);color:var(--accent);padding:5px 12px;border-radius:20px;}
+.steps-nav{display:flex;gap:0;margin-bottom:32px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.step-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;background:none;border:none;cursor:pointer;font-family:var(--font-body);color:var(--text3);border-right:1px solid var(--border);transition:all .2s;position:relative;}
 .step-btn:last-child{border-right:none;}
 .step-btn:hover{background:var(--surface2);color:var(--text2);}
-.step-btn.active{
-  background:var(--surface3);color:var(--accent);
-}
-.step-btn.active::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:var(--accent);box-shadow:0 0 8px var(--accent);
-}
+.step-btn.active{background:var(--surface3);color:var(--accent);}
+.step-btn.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 8px var(--accent);}
 .step-btn.done{color:var(--green);}
-.step-num{
-  width:22px;height:22px;border-radius:50%;
-  background:var(--surface3);border:1px solid var(--border2);
-  font-family:var(--font-mono);font-size:11px;font-weight:500;
-  display:flex;align-items:center;justify-content:center;
-  transition:all .2s;
-}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--surface3);border:1px solid var(--border2);font-family:var(--font-mono);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:all .2s;}
 .step-btn.active .step-num{background:var(--accent);border-color:var(--accent);color:var(--bg);}
 .step-btn.done .step-num{background:var(--green);border-color:var(--green);color:var(--bg);}
 .step-label{font-size:11px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;}
-
-/* ── Panels ───────────────────────────────────────────────────────── */
 .panel{display:none;}
 .panel.active{display:block;animation:fadeUp .3s ease;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Section headings ─────────────────────────────────────────────── */
-.section-title{
-  font-family:var(--font-head);font-size:13px;font-weight:700;
-  letter-spacing:.8px;text-transform:uppercase;color:var(--accent);
-  margin-bottom:16px;display:flex;align-items:center;gap:8px;
-}
+.section-title{font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .section-title::before{content:'';display:block;width:3px;height:14px;background:var(--accent);border-radius:2px;}
-
-/* ── Cards ────────────────────────────────────────────────────────── */
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;
-}
+.section-title.purple{color:var(--purple);}
+.section-title.purple::before{background:var(--purple);}
+.section-title.orange{color:var(--orange);}
+.section-title.orange::before{background:var(--orange);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;}
+.card.purple-border{border-color:rgba(167,139,250,.3);background:rgba(167,139,250,.04);}
+.card.orange-border{border-color:rgba(255,107,43,.3);background:rgba(255,107,43,.04);}
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 @media(max-width:700px){.card-grid{grid-template-columns:1fr;}}
-
-/* ── Form elements ────────────────────────────────────────────────── */
+.card-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:800px){.card-grid-3{grid-template-columns:1fr 1fr;}}
+@media(max-width:500px){.card-grid-3{grid-template-columns:1fr;}}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
 .field:last-child{margin-bottom:0;}
 label{font-size:12px;font-weight:500;color:var(--text2);letter-spacing:.3px;}
 label .req{color:var(--accent);margin-left:2px;}
-input[type=text],input[type=password],input[type=number],select,textarea{
-  background:var(--surface2);
-  border:1px solid var(--border2);
-  border-radius:var(--radius);
-  color:var(--text);
-  font-family:var(--font-mono);font-size:13px;
-  padding:10px 14px;
-  outline:none;
-  transition:border-color .2s,box-shadow .2s;
-  width:100%;
-}
-input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,
-select:focus,textarea:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px var(--accent-glow);
-}
+input[type=text],input[type=password],input[type=number],select,textarea{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font-mono);font-size:13px;padding:10px 14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
 input::placeholder,textarea::placeholder{color:var(--text3);}
 select option{background:var(--surface2);}
 textarea{resize:vertical;min-height:80px;}
-
-/* ── Toggle ───────────────────────────────────────────────────────── */
-.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.toggle-row:last-child{border-bottom:none;}
 .toggle-row label{font-size:13px;color:var(--text);font-weight:400;}
 .toggle{position:relative;width:40px;height:22px;flex-shrink:0;}
 .toggle input{opacity:0;width:0;height:0;}
-.toggle-slider{
-  position:absolute;inset:0;border-radius:22px;
-  background:var(--surface3);border:1px solid var(--border2);
-  cursor:pointer;transition:all .2s;
-}
-.toggle-slider::before{
-  content:'';position:absolute;
-  width:16px;height:16px;border-radius:50%;
-  left:2px;top:2px;
-  background:var(--text3);transition:all .2s;
-}
+.toggle-slider{position:absolute;inset:0;border-radius:22px;background:var(--surface3);border:1px solid var(--border2);cursor:pointer;transition:all .2s;}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;border-radius:50%;left:2px;top:2px;background:var(--text3);transition:all .2s;}
 .toggle input:checked + .toggle-slider{background:var(--accent);border-color:var(--accent);}
 .toggle input:checked + .toggle-slider::before{transform:translateX(18px);background:white;}
-
-/* ── File upload zone ─────────────────────────────────────────────── */
-.upload-zone{
-  border:2px dashed var(--border2);border-radius:var(--radius-lg);
-  padding:28px;text-align:center;cursor:pointer;
-  transition:all .2s;position:relative;background:var(--surface2);
-}
-.upload-zone:hover,.upload-zone.drag-over{
-  border-color:var(--accent);background:var(--accent-glow);
-}
-.upload-zone input[type=file]{
-  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
-}
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--radius-lg);padding:28px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:var(--surface2);}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--accent);background:var(--accent-glow);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
 .upload-icon{font-size:28px;margin-bottom:8px;}
 .upload-zone p{font-size:12px;color:var(--text2);}
 .upload-zone strong{color:var(--accent);font-size:13px;}
-.file-chip{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--surface3);border:1px solid var(--border2);
-  border-radius:6px;padding:4px 10px;font-size:12px;
-  font-family:var(--font-mono);margin-top:8px;color:var(--green);
-}
-
-/* ── Inline list editor ───────────────────────────────────────────── */
+.file-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface3);border:1px solid var(--border2);border-radius:6px;padding:4px 10px;font-size:12px;font-family:var(--font-mono);margin-top:8px;color:var(--green);}
 .list-editor{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;}
 .list-editor-input{display:flex;border-bottom:1px solid var(--border);}
 .list-editor-input input{border:none;border-radius:0;background:transparent;}
-.list-editor-input button{
-  padding:0 16px;background:var(--surface3);border:none;
-  border-left:1px solid var(--border2);color:var(--accent);
-  font-size:18px;cursor:pointer;transition:background .15s;flex-shrink:0;
-}
+.list-editor-input button{padding:0 16px;background:var(--surface3);border:none;border-left:1px solid var(--border2);color:var(--accent);font-size:18px;cursor:pointer;transition:background .15s;flex-shrink:0;}
 .list-editor-input button:hover{background:var(--accent);color:var(--bg);}
 .tag-list{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;min-height:44px;}
-.tag{
-  display:inline-flex;align-items:center;gap:5px;
-  background:var(--surface3);border:1px solid var(--border2);
-  border-radius:5px;padding:3px 8px;
-  font-family:var(--font-mono);font-size:12px;color:var(--text);
-}
-.tag .del{
-  color:var(--text3);cursor:pointer;font-size:14px;line-height:1;
-  transition:color .15s;
-}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--surface3);border:1px solid var(--border2);border-radius:5px;padding:3px 8px;font-family:var(--font-mono);font-size:12px;color:var(--text);}
+.tag .del{color:var(--text3);cursor:pointer;font-size:14px;line-height:1;transition:color .15s;}
 .tag .del:hover{color:var(--red);}
 .tag-empty{color:var(--text3);font-size:12px;font-style:italic;align-self:center;}
-
-/* ── Buttons ──────────────────────────────────────────────────────── */
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:10px 20px;border-radius:var(--radius);
-  font-family:var(--font-body);font-size:13px;font-weight:500;
-  cursor:pointer;border:none;transition:all .2s;
-}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:var(--radius);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .2s;}
 .btn-primary{background:var(--accent);color:var(--bg);box-shadow:0 0 16px var(--accent-glow);}
 .btn-primary:hover{background:#1ae0ff;box-shadow:0 0 24px rgba(0,212,255,.3);}
 .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2);}
 .btn-secondary:hover{background:var(--surface3);border-color:var(--accent);color:var(--accent);}
+.btn-purple{background:var(--purple);color:var(--bg);box-shadow:0 0 16px var(--purple-glow);}
+.btn-purple:hover{background:#c4b5fd;}
 .btn-orange{background:var(--orange);color:white;box-shadow:0 0 16px var(--orange-glow);}
 .btn-orange:hover{background:#ff8050;}
-.btn-danger{background:transparent;color:var(--red);border:1px solid var(--red);}
-.btn-danger:hover{background:rgba(255,68,102,.1);}
+.btn-green{background:var(--green);color:var(--bg);box-shadow:0 0 16px var(--green-glow);}
+.btn-green:hover{background:#33ebb5;}
 .btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none;}
 .btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap;}
-
-/* ── Generate button (big) ────────────────────────────────────────── */
-.generate-btn{
-  width:100%;padding:18px;font-size:15px;font-weight:600;font-family:var(--font-head);
-  letter-spacing:.5px;border-radius:var(--radius-lg);
-  background:linear-gradient(135deg,var(--accent),#0080ff);
-  color:white;border:none;cursor:pointer;
-  box-shadow:0 4px 30px rgba(0,212,255,.25);
-  transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;
-}
+.generate-btn{width:100%;padding:18px;font-size:15px;font-weight:600;font-family:var(--font-head);letter-spacing:.5px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--accent),#0080ff);color:white;border:none;cursor:pointer;box-shadow:0 4px 30px rgba(0,212,255,.25);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;}
 .generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,212,255,.4);}
 .generate-btn:active{transform:translateY(0);}
 .generate-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
-
-/* ── Progress / Status ────────────────────────────────────────────── */
 .progress-bar-wrap{background:var(--surface2);border-radius:4px;overflow:hidden;height:6px;margin:12px 0;}
 .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),#0080ff);border-radius:4px;transition:width .4s ease;width:0%;}
-
-.status-log{
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:var(--radius);padding:16px;
-  font-family:var(--font-mono);font-size:12px;
-  max-height:260px;overflow-y:auto;line-height:1.8;
-}
+.status-log{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--font-mono);font-size:12px;max-height:260px;overflow-y:auto;line-height:1.8;}
 .log-line{display:flex;gap:8px;}
 .log-time{color:var(--text3);flex-shrink:0;}
 .log-pass{color:var(--green);}
 .log-fail{color:var(--red);}
 .log-warn{color:var(--yellow);}
 .log-info{color:var(--accent);}
-
-/* ── Result cards ─────────────────────────────────────────────────── */
+.log-purple{color:var(--purple);}
 .results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
 @media(max-width:700px){.results-grid{grid-template-columns:1fr 1fr;}}
-.result-stat{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:18px 16px;text-align:center;
-}
+.result-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 16px;text-align:center;}
 .result-stat .big{font-family:var(--font-head);font-size:32px;font-weight:800;line-height:1;}
 .result-stat .lbl{font-size:11px;color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
-.stat-pass .big{color:var(--green);}
-.stat-fail .big{color:var(--red);}
-.stat-error .big{color:var(--yellow);}
-.stat-total .big{color:var(--accent);}
-
-/* ── Results table ────────────────────────────────────────────────── */
+.stat-pass .big{color:var(--green);}.stat-fail .big{color:var(--red);}
+.stat-error .big{color:var(--yellow);}.stat-total .big{color:var(--accent);}
 .results-table-wrap{overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:12px;}
 thead tr{background:var(--surface3);}
-th{
-  padding:10px 12px;text-align:left;font-family:var(--font-mono);
-  font-size:11px;letter-spacing:.5px;text-transform:uppercase;
-  color:var(--text2);border-bottom:1px solid var(--border2);white-space:nowrap;
-}
-td{
-  padding:9px 12px;border-bottom:1px solid var(--border);
-  vertical-align:middle;font-family:var(--font-mono);
-}
+th{padding:10px 12px;text-align:left;font-family:var(--font-mono);font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--text2);border-bottom:1px solid var(--border2);white-space:nowrap;}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle;font-family:var(--font-mono);}
 tr:hover td{background:var(--surface2);}
-.badge{
-  display:inline-block;padding:2px 8px;border-radius:4px;
-  font-size:11px;font-weight:500;letter-spacing:.3px;
-}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:.3px;}
 .badge-pass{background:rgba(0,229,160,.12);color:var(--green);}
 .badge-fail{background:rgba(255,68,102,.12);color:var(--red);}
 .badge-error{background:rgba(255,209,102,.12);color:var(--yellow);}
 .badge-skip{background:rgba(141,168,200,.1);color:var(--text2);}
-
-/* ── Info box ─────────────────────────────────────────────────────── */
-.info-box{
-  background:var(--accent-glow);border:1px solid rgba(0,212,255,.2);
-  border-radius:var(--radius);padding:12px 16px;
-  font-size:12px;color:var(--text2);margin-bottom:16px;
-  display:flex;gap:10px;align-items:flex-start;
-}
-.info-box .icon{color:var(--accent);font-size:14px;flex-shrink:0;margin-top:1px;}
-
-/* ── Tooltip ──────────────────────────────────────────────────────── */
+.badge-purple{background:rgba(167,139,250,.12);color:var(--purple);}
+.info-box{background:var(--accent-glow);border:1px solid rgba(0,212,255,.2);border-radius:var(--radius);padding:12px 16px;font-size:12px;color:var(--text2);margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;}
+.info-box.purple{background:var(--purple-glow);border-color:rgba(167,139,250,.3);}
+.info-box.orange{background:var(--orange-glow);border-color:rgba(255,107,43,.3);}
+.info-box .icon{font-size:14px;flex-shrink:0;margin-top:1px;}
 .tip{position:relative;cursor:help;}
-.tip::after{
-  content:attr(data-tip);
-  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
-  background:var(--surface3);border:1px solid var(--border2);
-  color:var(--text);font-size:11px;padding:5px 10px;border-radius:6px;
-  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:99;
-}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--border2);color:var(--text);font-size:11px;padding:5px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;z-index:99;}
 .tip:hover::after{opacity:1;}
-
-/* ── Divider ──────────────────────────────────────────────────────── */
 .divider{height:1px;background:var(--border);margin:24px 0;}
-
-/* ── Download area ────────────────────────────────────────────────── */
-.download-card{
-  border:1px solid var(--green);background:var(--green-glow);
-  border-radius:var(--radius-lg);padding:24px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-}
-.download-info h3{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--green);}
+.download-card{border:1px solid var(--green);background:var(--green-glow);border-radius:var(--radius-lg);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+.download-card.purple{border-color:var(--purple);background:var(--purple-glow);}
+.download-info h3{font-family:var(--font-head);font-size:14px;font-weight:700;}
 .download-info p{font-size:12px;color:var(--text2);margin-top:3px;}
-
-/* ── Spinner ──────────────────────────────────────────────────────── */
 @keyframes spin{to{transform:rotate(360deg)}}
-.spinner{
-  width:16px;height:16px;border-radius:50%;
-  border:2px solid transparent;border-top-color:currentColor;
-  animation:spin .7s linear infinite;display:inline-block;
-}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid transparent;border-top-color:currentColor;animation:spin .7s linear infinite;display:inline-block;}
+::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:var(--surface);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
 
-/* ── Scrollbar ────────────────────────────────────────────────────── */
-::-webkit-scrollbar{width:6px;height:6px;}
-::-webkit-scrollbar-track{background:var(--surface);}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+/* ── Auth segment control ──── */
+.auth-tabs{display:flex;gap:0;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.auth-tab{flex:1;padding:8px 12px;background:none;border:none;color:var(--text3);font-family:var(--font-body);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;letter-spacing:.2px;text-align:center;}
+.auth-tab:hover{background:var(--surface3);color:var(--text2);}
+.auth-tab.active{background:var(--accent);color:var(--bg);font-weight:600;}
+.auth-tab.active.purple{background:var(--purple);}
+.auth-fields{display:none;}
+.auth-fields.active{display:contents;}
+
+/* ── Extraction panel ──── */
+.extract-panel{background:var(--surface2);border:1px solid rgba(167,139,250,.35);border-radius:var(--radius-lg);padding:0;overflow:hidden;margin-bottom:20px;}
+.extract-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(167,139,250,.08);border-bottom:1px solid rgba(167,139,250,.2);cursor:pointer;user-select:none;}
+.extract-header h3{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:8px;}
+.extract-header .chevron{color:var(--purple);font-size:16px;transition:transform .2s;}
+.extract-header.open .chevron{transform:rotate(180deg);}
+.extract-body{display:none;padding:20px;}
+.extract-body.open{display:block;animation:fadeUp .2s ease;}
+.extract-mode-tabs{display:flex;gap:8px;margin-bottom:16px;}
+.extract-mode-tab{padding:7px 16px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--surface3);color:var(--text2);font-size:12px;cursor:pointer;transition:all .15s;}
+.extract-mode-tab.active{border-color:var(--purple);background:var(--purple-glow);color:var(--purple);}
+.extract-sub{display:none;}
+.extract-sub.active{display:block;animation:fadeUp .2s ease;}
+.script-preview{background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 16px;font-family:var(--font-mono);font-size:11px;color:var(--text2);max-height:200px;overflow-y:auto;line-height:1.7;white-space:pre-wrap;word-break:break-all;}
+.kw{color:#79c0ff;}.fn{color:#d2a8ff;}.st{color:#a5d6ff;}.cm{color:#5a7a9a;font-style:italic;}.num{color:#f0883e;}
 </style>
 </head>
 <body>
 <div class="shell">
 
-  <!-- ── Header ──────────────────────────────────────────────────────── -->
-  <header>
-    <div class="logo">
-      <div class="logo-icon">⚡</div>
-      <div class="logo-text">
-        <h1>PBI Migration Test Runner</h1>
-        <span>AAS Tabular → Microsoft Fabric · Automated QA</span>
-      </div>
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">
+      <h1>PBI Migration Test Runner</h1>
+      <span>AAS Tabular → Microsoft Fabric · Automated QA</span>
     </div>
-    <div class="header-badge">v1.0.0</div>
-  </header>
+  </div>
+  <div class="header-badge">v1.1.0</div>
+</header>
 
-  <!-- ── Steps nav ───────────────────────────────────────────────────── -->
-  <nav class="steps-nav">
-    <button class="step-btn active" onclick="goStep(1)" id="nav-1">
-      <div class="step-num">1</div>
-      <div class="step-label">Configuration</div>
-    </button>
-    <button class="step-btn" onclick="goStep(2)" id="nav-2">
-      <div class="step-num">2</div>
-      <div class="step-label">Data Objects</div>
-    </button>
-    <button class="step-btn" onclick="goStep(3)" id="nav-3">
-      <div class="step-num">3</div>
-      <div class="step-label">Test Options</div>
-    </button>
-    <button class="step-btn" onclick="goStep(4)" id="nav-4">
-      <div class="step-num">4</div>
-      <div class="step-label">Generate</div>
-    </button>
-    <button class="step-btn" onclick="goStep(5)" id="nav-5">
-      <div class="step-num">5</div>
-      <div class="step-label">Results</div>
-    </button>
-  </nav>
+<nav class="steps-nav">
+  <button class="step-btn active" onclick="goStep(1)" id="nav-1"><div class="step-num">1</div><div class="step-label">Configuration</div></button>
+  <button class="step-btn" onclick="goStep(2)" id="nav-2"><div class="step-num">2</div><div class="step-label">Data Objects</div></button>
+  <button class="step-btn" onclick="goStep(3)" id="nav-3"><div class="step-num">3</div><div class="step-label">Test Options</div></button>
+  <button class="step-btn" onclick="goStep(4)" id="nav-4"><div class="step-num">4</div><div class="step-label">Generate</div></button>
+  <button class="step-btn" onclick="goStep(5)" id="nav-5"><div class="step-num">5</div><div class="step-label">Results</div></button>
+</nav>
 
-  <!-- ══════════════════════════════════════════════════════════════════
-       STEP 1 – CONFIGURATION
-  ═══════════════════════════════════════════════════════════════════ -->
-  <div class="panel active" id="panel-1">
+<!-- ══════════════════════════════════════════════════
+     STEP 1 – CONFIGURATION
+══════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-1">
 
-    <div class="info-box">
-      <span class="icon">ℹ</span>
-      <span>Enter connection details for both the legacy AAS model and the new Fabric semantic model. Credentials are used only to generate the script and are never stored or transmitted.</span>
-    </div>
+  <div class="info-box">
+    <span class="icon">ℹ</span>
+    <span>Enter connection details for both sources. Credentials are used only to generate scripts locally — nothing is transmitted or stored.</span>
+  </div>
 
-    <!-- Model Identity -->
-    <div class="section-title">Model Identity</div>
-    <div class="card">
-      <div class="card-grid">
-        <div class="field">
-          <label>Model Name <span class="req">*</span>
-            <span class="tip" data-tip="Used as filename prefix for outputs">  ⓘ</span>
-          </label>
-          <input type="text" id="modelName" placeholder="e.g. SalesAnalytics" oninput="validateStep1()"/>
-        </div>
-        <div class="field">
-          <label>Project / Migration ID</label>
-          <input type="text" id="projectId" placeholder="e.g. PROJ-2024-FABRIC"/>
-        </div>
-        <div class="field">
-          <label>Prepared By</label>
-          <input type="text" id="preparedBy" placeholder="Your name or team"/>
-        </div>
-        <div class="field">
-          <label>Test Run Date</label>
-          <input type="text" id="runDate" placeholder="Auto-populated on generate"/>
-        </div>
-      </div>
-    </div>
-
-    <!-- AAS Source -->
-    <div class="section-title">Legacy Source — Azure Analysis Services</div>
-    <div class="card">
-      <div class="card-grid">
-        <div class="field">
-          <label>AAS Region <span class="req">*</span></label>
-          <select id="aasRegion">
-            <option value="">Select region…</option>
-            <option>eastus</option><option>eastus2</option>
-            <option>westus</option><option>westus2</option>
-            <option>westeurope</option><option>northeurope</option>
-            <option>southeastasia</option><option>australiaeast</option>
-            <option>uksouth</option><option>ukwest</option>
-            <option>centralus</option><option>canadacentral</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>AAS Server Name <span class="req">*</span></label>
-          <input type="text" id="aasServer" placeholder="e.g. myserver" oninput="updatePreviews()"/>
-        </div>
-        <div class="field">
-          <label>AAS Database / Model Name <span class="req">*</span></label>
-          <input type="text" id="aasDb" placeholder="e.g. AdventureWorks" oninput="updatePreviews()"/>
-        </div>
-        <div class="field">
-          <label>Authentication Type</label>
-          <select id="aasAuthType" onchange="toggleAuthFields('aas')">
-            <option value="user">User / Password</option>
-            <option value="service">Service Principal</option>
-          </select>
-        </div>
-        <div class="field" id="aas-user-field">
-          <label>Username / Email <span class="req">*</span></label>
-          <input type="text" id="aasUser" placeholder="user@domain.com"/>
-        </div>
-        <div class="field" id="aas-pass-field">
-          <label>Password <span class="req">*</span></label>
-          <input type="password" id="aasPass" placeholder="••••••••"/>
-        </div>
-        <div class="field" id="aas-sp-field" style="display:none">
-          <label>Client ID</label>
-          <input type="text" id="aasClientId" placeholder="Azure AD App Client ID"/>
-        </div>
-        <div class="field" id="aas-secret-field" style="display:none">
-          <label>Client Secret</label>
-          <input type="password" id="aasSecret" placeholder="••••••••"/>
-        </div>
-      </div>
-      <div class="divider"></div>
+  <div class="section-title">Model Identity</div>
+  <div class="card">
+    <div class="card-grid">
       <div class="field">
-        <label>Connection String Preview</label>
-        <textarea id="aasPreview" rows="3" readonly style="color:var(--text2);font-size:11px;"></textarea>
+        <label>Model Name <span class="req">*</span> <span class="tip" data-tip="Used as filename prefix for all outputs">ⓘ</span></label>
+        <input type="text" id="modelName" placeholder="e.g. SalesAnalytics" oninput="onStep1Input()"/>
       </div>
-    </div>
-
-    <!-- Fabric Target -->
-    <div class="section-title">New Target — Microsoft Fabric Semantic Model</div>
-    <div class="card">
-      <div class="card-grid">
-        <div class="field">
-          <label>Fabric Workspace Name <span class="req">*</span></label>
-          <input type="text" id="fabWorkspace" placeholder="e.g. SalesWorkspace" oninput="updatePreviews()"/>
-        </div>
-        <div class="field">
-          <label>Fabric Dataset / Semantic Model Name <span class="req">*</span></label>
-          <input type="text" id="fabDataset" placeholder="e.g. SalesModel_Fabric" oninput="updatePreviews()"/>
-        </div>
-        <div class="field">
-          <label>Authentication Type</label>
-          <select id="fabAuthType" onchange="toggleAuthFields('fab')">
-            <option value="user">User / Password</option>
-            <option value="service">Service Principal</option>
-          </select>
-        </div>
-        <div class="field"></div>
-        <div class="field" id="fab-user-field">
-          <label>Username / Email <span class="req">*</span></label>
-          <input type="text" id="fabUser" placeholder="user@domain.com"/>
-        </div>
-        <div class="field" id="fab-pass-field">
-          <label>Password <span class="req">*</span></label>
-          <input type="password" id="fabPass" placeholder="••••••••"/>
-        </div>
-        <div class="field" id="fab-sp-field" style="display:none">
-          <label>Client ID</label>
-          <input type="text" id="fabClientId" placeholder="Azure AD App Client ID"/>
-        </div>
-        <div class="field" id="fab-secret-field" style="display:none">
-          <label>Client Secret</label>
-          <input type="password" id="fabSecret" placeholder="••••••••"/>
-        </div>
-      </div>
-      <div class="divider"></div>
       <div class="field">
-        <label>Connection String Preview</label>
-        <textarea id="fabPreview" rows="3" readonly style="color:var(--text2);font-size:11px;"></textarea>
+        <label>Project / Migration ID</label>
+        <input type="text" id="projectId" placeholder="e.g. PROJ-2024-FABRIC"/>
       </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="goStep(2)" id="step1-next" disabled>Next: Data Objects →</button>
+      <div class="field">
+        <label>Prepared By</label>
+        <input type="text" id="preparedBy" placeholder="Your name or team"/>
+      </div>
+      <div class="field">
+        <label>Azure AD Tenant ID <span class="tip" data-tip="Required for MFA / Service Principal auth">ⓘ</span></label>
+        <input type="text" id="tenantId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"/>
+      </div>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════════════
-       STEP 2 – DATA OBJECTS
-  ═══════════════════════════════════════════════════════════════════ -->
-  <div class="panel" id="panel-2">
-
-    <div class="info-box">
-      <span class="icon">ℹ</span>
-      <span>Add your tables and measures manually, or upload a CSV/text file. The script will run tests against these objects. At minimum, add your fact tables and a few key measures.</span>
+  <!-- AAS SOURCE -->
+  <div class="section-title">Legacy Source — Azure Analysis Services</div>
+  <div class="card">
+    <div class="card-grid">
+      <div class="field">
+        <label>AAS Region <span class="req">*</span></label>
+        <select id="aasRegion" onchange="onStep1Input()">
+          <option value="">Select region…</option>
+          <option>eastus</option><option>eastus2</option><option>westus</option><option>westus2</option>
+          <option>westeurope</option><option>northeurope</option><option>southeastasia</option>
+          <option>australiaeast</option><option>uksouth</option><option>ukwest</option>
+          <option>centralus</option><option>canadacentral</option><option>japaneast</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>AAS Server Name <span class="req">*</span></label>
+        <input type="text" id="aasServer" placeholder="e.g. myserver" oninput="onStep1Input()"/>
+      </div>
+      <div class="field">
+        <label>AAS Database / Model Name <span class="req">*</span></label>
+        <input type="text" id="aasDb" placeholder="e.g. AdventureWorks" oninput="onStep1Input()"/>
+      </div>
+      <div class="field"></div>
     </div>
 
-    <!-- Upload section -->
-    <div class="section-title">Bulk Upload (Optional)</div>
-    <div class="card">
-      <div class="card-grid">
-        <div>
-          <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Upload a <strong style="color:var(--accent)">CSV file</strong> with columns: <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:11px;">type, name</code><br>Types: <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:11px;">fact, dim, measure, calc_table, calc_column</code></p>
-          <div class="upload-zone" id="csv-zone">
-            <input type="file" accept=".csv,.txt" onchange="handleCSVUpload(event)"/>
-            <div class="upload-icon">📄</div>
-            <strong>Click or drag CSV here</strong>
-            <p>type,name<br>fact,FactSales<br>dim,DimCustomer<br>measure,Total Sales</p>
-            <div id="csv-chip"></div>
+    <label style="display:block;margin-bottom:8px;">Authentication Type</label>
+    <div class="auth-tabs" id="aas-auth-tabs">
+      <button class="auth-tab active" onclick="setAuth('aas','user',this)">👤 User / Password</button>
+      <button class="auth-tab" onclick="setAuth('aas','mfa',this)">🔐 Entra MFA</button>
+      <button class="auth-tab" onclick="setAuth('aas','sp',this)">⚙ Service Principal</button>
+    </div>
+
+    <div class="card-grid">
+      <!-- User/Password -->
+      <div class="field aas-auth aas-auth-user">
+        <label>Username / Email</label>
+        <input type="text" id="aasUser" placeholder="user@domain.com" oninput="onStep1Input()"/>
+      </div>
+      <div class="field aas-auth aas-auth-user">
+        <label>Password</label>
+        <input type="password" id="aasPass" placeholder="••••••••"/>
+      </div>
+      <!-- MFA -->
+      <div class="field aas-auth aas-auth-mfa" style="display:none">
+        <label>Username / Email <span class="tip" data-tip="MFA prompt will appear when the script runs">ⓘ</span></label>
+        <input type="text" id="aasMfaUser" placeholder="user@domain.com" oninput="onStep1Input()"/>
+      </div>
+      <div class="field aas-auth aas-auth-mfa" style="display:none">
+        <div class="info-box purple" style="margin-bottom:0">
+          <span class="icon" style="color:var(--purple)">🔐</span>
+          <span>MFA auth uses <strong style="color:var(--purple)">msal</strong> interactive flow. A browser pop-up will appear when the script runs — no password stored in the script.</span>
+        </div>
+      </div>
+      <!-- Service Principal -->
+      <div class="field aas-auth aas-auth-sp" style="display:none">
+        <label>Client ID (App ID)</label>
+        <input type="text" id="aasClientId" placeholder="Azure AD App Client ID" oninput="onStep1Input()"/>
+      </div>
+      <div class="field aas-auth aas-auth-sp" style="display:none">
+        <label>Client Secret</label>
+        <input type="password" id="aasClientSecret" placeholder="••••••••"/>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="field">
+      <label>Connection String Preview</label>
+      <textarea id="aasPreview" rows="3" readonly style="color:var(--text2);font-size:11px;"></textarea>
+    </div>
+  </div>
+
+  <!-- FABRIC TARGET -->
+  <div class="section-title">New Target — Microsoft Fabric Semantic Model</div>
+  <div class="card">
+    <div class="card-grid">
+      <div class="field">
+        <label>Fabric Workspace Name <span class="req">*</span></label>
+        <input type="text" id="fabWorkspace" placeholder="e.g. SalesWorkspace" oninput="onStep1Input()"/>
+      </div>
+      <div class="field">
+        <label>Fabric Dataset / Semantic Model Name <span class="req">*</span></label>
+        <input type="text" id="fabDataset" placeholder="e.g. SalesModel_Fabric" oninput="onStep1Input()"/>
+      </div>
+    </div>
+
+    <label style="display:block;margin-bottom:8px;">Authentication Type</label>
+    <div class="auth-tabs" id="fab-auth-tabs">
+      <button class="auth-tab active" onclick="setAuth('fab','user',this)">👤 User / Password</button>
+      <button class="auth-tab" onclick="setAuth('fab','mfa',this)">🔐 Entra MFA</button>
+      <button class="auth-tab" onclick="setAuth('fab','sp',this)">⚙ Service Principal</button>
+    </div>
+
+    <div class="card-grid">
+      <div class="field fab-auth fab-auth-user">
+        <label>Username / Email</label>
+        <input type="text" id="fabUser" placeholder="user@domain.com" oninput="onStep1Input()"/>
+      </div>
+      <div class="field fab-auth fab-auth-user">
+        <label>Password</label>
+        <input type="password" id="fabPass" placeholder="••••••••"/>
+      </div>
+      <div class="field fab-auth fab-auth-mfa" style="display:none">
+        <label>Username / Email</label>
+        <input type="text" id="fabMfaUser" placeholder="user@domain.com" oninput="onStep1Input()"/>
+      </div>
+      <div class="field fab-auth fab-auth-mfa" style="display:none">
+        <div class="info-box purple" style="margin-bottom:0">
+          <span class="icon" style="color:var(--purple)">🔐</span>
+          <span>MFA interactive login — browser pop-up at runtime. Token cached for session duration.</span>
+        </div>
+      </div>
+      <div class="field fab-auth fab-auth-sp" style="display:none">
+        <label>Client ID (App ID)</label>
+        <input type="text" id="fabClientId" placeholder="Azure AD App Client ID" oninput="onStep1Input()"/>
+      </div>
+      <div class="field fab-auth fab-auth-sp" style="display:none">
+        <label>Client Secret</label>
+        <input type="password" id="fabClientSecret" placeholder="••••••••"/>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="field">
+      <label>Connection String Preview</label>
+      <textarea id="fabPreview" rows="3" readonly style="color:var(--text2);font-size:11px;"></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="goStep(2)" id="step1-next" disabled>Next: Data Objects →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 2 – DATA OBJECTS
+══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-2">
+
+  <!-- ★ EXTRACT FROM AAS ★ -->
+  <div class="extract-panel">
+    <div class="extract-header" id="extract-toggle" onclick="toggleExtract()">
+      <h3>🔌 <span>Auto-Extract Objects from AAS</span>
+        <span style="font-size:11px;font-weight:400;color:var(--text2);margin-left:6px;">uses config from Step 1</span>
+      </h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="extract-body" id="extract-body">
+
+      <div class="info-box purple">
+        <span class="icon" style="color:var(--purple)">💡</span>
+        <span>This generates a Python extraction script pre-filled with your AAS connection from Step 1. Run it once to export all tables, measures, and calculated objects as a CSV — then upload the CSV below or paste the results directly.</span>
+      </div>
+
+      <div class="extract-mode-tabs">
+        <div class="extract-mode-tab active" onclick="setExtractMode('script',this)">📄 Download Extraction Script</div>
+        <div class="extract-mode-tab" onclick="setExtractMode('preview',this)">👁 Preview Script</div>
+        <div class="extract-mode-tab" onclick="setExtractMode('manual',this)">📋 Manual DMV Queries</div>
+      </div>
+
+      <!-- Mode: Download -->
+      <div class="extract-sub active" id="extract-sub-script">
+        <div class="card-grid" style="margin-bottom:16px;">
+          <div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.8;margin-bottom:12px;">
+              The script will:<br>
+              ① Connect to AAS using your Step 1 credentials<br>
+              ② Query DMV tables for all objects<br>
+              ③ Export a <code style="background:var(--surface3);padding:1px 5px;border-radius:3px;">&lt;ModelName&gt;_objects_&lt;date&gt;.csv</code> file<br>
+              ④ Print a summary of objects found
+            </p>
+            <button class="btn btn-purple" onclick="downloadExtractionScript()">⬇ Download extract_aas_objects.py</button>
+          </div>
+          <div>
+            <p style="font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:500;">Run instructions:</p>
+            <div class="script-preview"><span class="cm"># 1. Install dependencies</span>
+pip install pyodbc pandas colorama
+
+<span class="cm"># 2. Run the script</span>
+python extract_aas_objects.py
+
+<span class="cm"># 3. Upload the output CSV</span>
+<span class="cm">#    to the upload zone below</span></div>
           </div>
         </div>
-        <div>
-          <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Or download a <strong style="color:var(--accent)">template CSV</strong> to fill in your object names:</p>
-          <button class="btn btn-secondary" onclick="downloadTemplate()" style="margin-bottom:12px;">⬇ Download Template CSV</button>
-          <div class="info-box" style="margin-bottom:0">
-            <span class="icon">💡</span>
-            <span>You can also add objects manually below. Both methods can be combined.</span>
-          </div>
+      </div>
+
+      <!-- Mode: Preview -->
+      <div class="extract-sub" id="extract-sub-preview">
+        <div id="script-preview-content" class="script-preview" style="max-height:320px;"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-purple" onclick="downloadExtractionScript()">⬇ Download Script</button>
+          <button class="btn btn-secondary" onclick="copyScriptToClipboard()">📋 Copy to Clipboard</button>
         </div>
       </div>
-    </div>
 
-    <!-- Fact Tables -->
-    <div class="section-title">Fact Tables</div>
-    <div class="card">
-      <div id="factTagList" class="list-editor">
-        <div class="list-editor-input">
-          <input type="text" id="factInput" placeholder="e.g. FactSales" onkeydown="tagKeydown(event,'fact')"/>
-          <button onclick="addTag('fact')">+</button>
+      <!-- Mode: DMV Queries -->
+      <div class="extract-sub" id="extract-sub-manual">
+        <div class="info-box orange">
+          <span class="icon" style="color:var(--orange)">⚠</span>
+          <span>Run these queries in <strong>SSMS</strong> or <strong>Azure Data Studio</strong> connected to your AAS server. Right-click results → Save as CSV, then upload below.</span>
         </div>
-        <div class="tag-list" id="fact-tags"><span class="tag-empty">No fact tables added yet</span></div>
-      </div>
-    </div>
+        <div class="field">
+          <label>All Objects (single query — recommended)</label>
+          <textarea readonly rows="10" style="font-size:11px;color:var(--text2);">-- Run in SSMS against your AAS database
+-- Results: type, name columns ready for CSV upload
 
-    <!-- Dimension Tables -->
-    <div class="section-title">Dimension Tables</div>
-    <div class="card">
-      <div class="list-editor">
-        <div class="list-editor-input">
-          <input type="text" id="dimInput" placeholder="e.g. DimCustomer" onkeydown="tagKeydown(event,'dim')"/>
-          <button onclick="addTag('dim')">+</button>
+SELECT '[' + M.[Name] + ']' AS name, 'measure' AS type
+FROM $SYSTEM.TMSCHEMA_MEASURES
+
+UNION ALL
+
+SELECT T.[Name],
+  CASE WHEN T.[Name] LIKE 'Fact%' THEN 'fact' ELSE 'dim' END
+FROM $SYSTEM.TMSCHEMA_TABLES T
+WHERE T.[IsHidden] = FALSE() AND T.[SystemFlags] = 0
+
+UNION ALL
+
+SELECT T.[Name], 'calc_table'
+FROM $SYSTEM.TMSCHEMA_TABLES T
+WHERE T.[SystemFlags] = 2
+
+UNION ALL
+
+SELECT T.[Name] + '.' + C.[ExplicitName], 'calc_column'
+FROM $SYSTEM.TMSCHEMA_COLUMNS C
+JOIN $SYSTEM.TMSCHEMA_TABLES T ON C.[TableID] = T.[ID]
+WHERE C.[Type] = 2 AND T.[IsHidden] = FALSE()
+
+ORDER BY type, name</textarea>
         </div>
-        <div class="tag-list" id="dim-tags"><span class="tag-empty">No dimension tables added yet</span></div>
       </div>
-    </div>
 
-    <!-- Calculated Tables -->
-    <div class="section-title">Calculated Tables</div>
-    <div class="card">
-      <div class="list-editor">
-        <div class="list-editor-input">
-          <input type="text" id="calcTableInput" placeholder="e.g. DateTable" onkeydown="tagKeydown(event,'calcTable')"/>
-          <button onclick="addTag('calcTable')">+</button>
-        </div>
-        <div class="tag-list" id="calcTable-tags"><span class="tag-empty">No calculated tables added yet</span></div>
-      </div>
-    </div>
-
-    <!-- Measures -->
-    <div class="section-title">DAX Measures</div>
-    <div class="card">
-      <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Enter the DAX measure expression exactly as used in the model (with square brackets). e.g. <code style="background:var(--surface3);padding:2px 5px;border-radius:4px;">[Total Sales]</code></p>
-      <div class="list-editor">
-        <div class="list-editor-input">
-          <input type="text" id="measureInput" placeholder="e.g. [Total Sales]" onkeydown="tagKeydown(event,'measure')"/>
-          <button onclick="addTag('measure')">+</button>
-        </div>
-        <div class="tag-list" id="measure-tags"><span class="tag-empty">No measures added yet</span></div>
-      </div>
-    </div>
-
-    <!-- Calculated Columns -->
-    <div class="section-title">Calculated Columns to Spot-Check</div>
-    <div class="card">
-      <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Format: <code style="background:var(--surface3);padding:2px 5px;border-radius:4px;">TableName.ColumnName</code></p>
-      <div class="list-editor">
-        <div class="list-editor-input">
-          <input type="text" id="calcColInput" placeholder="e.g. FactSales.GrossProfit" onkeydown="tagKeydown(event,'calcCol')"/>
-          <button onclick="addTag('calcCol')">+</button>
-        </div>
-        <div class="tag-list" id="calcCol-tags"><span class="tag-empty">No calculated columns added yet</span></div>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
-      <button class="btn btn-primary" onclick="goStep(3)">Next: Test Options →</button>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════════════
-       STEP 3 – TEST OPTIONS
-  ═══════════════════════════════════════════════════════════════════ -->
-  <div class="panel" id="panel-3">
-
-    <div class="section-title">Select Test Suites to Run</div>
-    <div class="card">
-      <div class="toggle-row">
-        <label>✅  TC-01 · Row Count Validation <span style="color:var(--text3)">(fact + dim tables)</span></label>
-        <label class="toggle"><input type="checkbox" id="t_rowcount" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-02 · DAX Measure Validation <span style="color:var(--text3)">(grand total + context)</span></label>
-        <label class="toggle"><input type="checkbox" id="t_dax" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-03 · Schema Validation <span style="color:var(--text3)">(tables, measures, relationships)</span></label>
-        <label class="toggle"><input type="checkbox" id="t_schema" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-04 · NULL / Blank Key Counts</label>
-        <label class="toggle"><input type="checkbox" id="t_null" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-05 · Year Partition Distribution</label>
-        <label class="toggle"><input type="checkbox" id="t_partition" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-06 · Performance Benchmark <span style="color:var(--text3)">(query time comparison)</span></label>
-        <label class="toggle"><input type="checkbox" id="t_perf" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-07 · Data Freshness <span style="color:var(--text3)">(MAX LoadDate check)</span></label>
-        <label class="toggle"><input type="checkbox" id="t_fresh" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>✅  TC-08 · Calculated Column Spot-Check</label>
-        <label class="toggle"><input type="checkbox" id="t_calccol" checked/><span class="toggle-slider"></span></label>
-      </div>
-    </div>
-
-    <div class="section-title">Tolerance & Performance Settings</div>
-    <div class="card">
-      <div class="card-grid">
-        <div class="field">
-          <label>Measure Tolerance % <span class="tip" data-tip="Max % difference allowed for measure values. 0 = exact match.">  ⓘ</span></label>
-          <input type="number" id="tolerance" value="0.01" min="0" max="5" step="0.001"/>
-        </div>
-        <div class="field">
-          <label>Performance Threshold (ratio) <span class="tip" data-tip="Max allowed Fabric/AAS query time ratio. 1.5 = Fabric can be 50% slower.">  ⓘ</span></label>
-          <input type="number" id="perfThreshold" value="1.5" min="1" max="5" step="0.1"/>
-        </div>
-        <div class="field">
-          <label>Performance Benchmark Runs</label>
-          <input type="number" id="perfRuns" value="3" min="1" max="10"/>
-        </div>
-        <div class="field">
-          <label>Spot-Check Sample Size (rows)</label>
-          <input type="number" id="sampleSize" value="100" min="10" max="10000"/>
+  <!-- Upload CSV -->
+  <div class="section-title">Bulk Upload (CSV)</div>
+  <div class="card">
+    <div class="card-grid">
+      <div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">
+          Upload the CSV exported by the extraction script above, or any CSV with columns:
+          <code style="background:var(--surface3);padding:2px 6px;border-radius:4px;font-size:11px;">type, name</code><br>
+          Types: <code style="background:var(--surface3);padding:2px 5px;border-radius:3px;font-size:11px;">fact</code>
+          <code style="background:var(--surface3);padding:2px 5px;border-radius:3px;font-size:11px;">dim</code>
+          <code style="background:var(--surface3);padding:2px 5px;border-radius:3px;font-size:11px;">measure</code>
+          <code style="background:var(--surface3);padding:2px 5px;border-radius:3px;font-size:11px;">calc_table</code>
+          <code style="background:var(--surface3);padding:2px 5px;border-radius:3px;font-size:11px;">calc_column</code>
+        </p>
+        <div class="upload-zone" id="csv-zone">
+          <input type="file" accept=".csv,.txt" onchange="handleCSVUpload(event)"/>
+          <div class="upload-icon">📄</div>
+          <strong>Click or drag CSV here</strong>
+          <p>Accepts output from extraction script</p>
+          <div id="csv-chip"></div>
         </div>
       </div>
-    </div>
-
-    <div class="section-title">Output Options</div>
-    <div class="card">
-      <div class="toggle-row">
-        <label>Generate Python test runner script (.py)</label>
-        <label class="toggle"><input type="checkbox" id="out_py" checked/><span class="toggle-slider"></span></label>
+      <div>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Need a blank template?</p>
+        <button class="btn btn-secondary" onclick="downloadTemplate()" style="margin-bottom:16px;">⬇ Download Template CSV</button>
+        <div id="upload-summary" style="display:none;" class="info-box" style="margin:0;">
+          <span class="icon">✅</span>
+          <span id="upload-summary-text"></span>
+        </div>
       </div>
-      <div class="toggle-row">
-        <label>Generate test case document (.xlsx)</label>
-        <label class="toggle"><input type="checkbox" id="out_xlsx" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>Include connection string in script</label>
-        <label class="toggle"><input type="checkbox" id="out_creds" checked/><span class="toggle-slider"></span></label>
-      </div>
-      <div class="toggle-row">
-        <label>Generate GitHub Actions workflow (.yml)</label>
-        <label class="toggle"><input type="checkbox" id="out_ci" checked/><span class="toggle-slider"></span></label>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
-      <button class="btn btn-primary" onclick="goStep(4)">Next: Generate →</button>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════════════
-       STEP 4 – GENERATE
-  ═══════════════════════════════════════════════════════════════════ -->
-  <div class="panel" id="panel-4">
-
-    <div class="section-title">Configuration Summary</div>
-    <div class="card" id="summary-card">
-      <!-- filled by JS -->
-    </div>
-
-    <div class="section-title">Generate Outputs</div>
-    <div class="card">
-      <div class="progress-bar-wrap" id="gen-progress-wrap" style="display:none">
-        <div class="progress-bar" id="gen-progress"></div>
-      </div>
-      <div id="status-log" class="status-log" style="display:none"></div>
-      <div id="gen-downloads" style="display:none;margin-top:20px;"></div>
-
-      <button class="generate-btn" id="gen-btn" onclick="runGenerate()">
-        ⚡ Generate Test Artefacts
-      </button>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goStep(3)">← Back</button>
-      <button class="btn btn-primary" onclick="goStep(5)" id="go-results-btn" disabled>View Results Preview →</button>
+  <!-- Manual tag editors -->
+  <div class="section-title">Fact Tables</div>
+  <div class="card">
+    <div class="list-editor">
+      <div class="list-editor-input"><input type="text" id="factInput" placeholder="e.g. FactSales" onkeydown="tagKeydown(event,'fact')"/><button onclick="addTag('fact')">+</button></div>
+      <div class="tag-list" id="fact-tags"><span class="tag-empty">None added yet</span></div>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════════════════════════════
-       STEP 5 – RESULTS PREVIEW
-  ═══════════════════════════════════════════════════════════════════ -->
-  <div class="panel" id="panel-5">
-    <div class="section-title">Simulated Test Results Preview</div>
-    <div class="info-box">
-      <span class="icon">ℹ</span>
-      <span>This preview shows what the test runner output will look like when executed against your live data sources. Run the generated <strong style="color:var(--accent)">.py script</strong> to get real results.</span>
-    </div>
-
-    <div class="results-grid" id="results-stats">
-      <div class="result-stat stat-total"><div class="big" id="rs-total">—</div><div class="lbl">Total Tests</div></div>
-      <div class="result-stat stat-pass"><div class="big" id="rs-pass">—</div><div class="lbl">Will Pass</div></div>
-      <div class="result-stat stat-fail"><div class="big" id="rs-fail">—</div><div class="lbl">Need Attention</div></div>
-      <div class="result-stat stat-error"><div class="big" id="rs-error">—</div><div class="lbl">Manual Tests</div></div>
-    </div>
-
-    <div class="card">
-      <div class="results-table-wrap">
-        <table id="results-table">
-          <thead>
-            <tr>
-              <th>Test ID</th>
-              <th>Test Name</th>
-              <th>Category</th>
-              <th>Type</th>
-              <th>Priority</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="results-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goStep(4)">← Back to Generate</button>
-      <button class="btn btn-primary" onclick="goStep(1)">↺ Start New Configuration</button>
+  <div class="section-title">Dimension Tables</div>
+  <div class="card">
+    <div class="list-editor">
+      <div class="list-editor-input"><input type="text" id="dimInput" placeholder="e.g. DimCustomer" onkeydown="tagKeydown(event,'dim')"/><button onclick="addTag('dim')">+</button></div>
+      <div class="tag-list" id="dim-tags"><span class="tag-empty">None added yet</span></div>
     </div>
   </div>
+
+  <div class="section-title">Calculated Tables</div>
+  <div class="card">
+    <div class="list-editor">
+      <div class="list-editor-input"><input type="text" id="calcTableInput" placeholder="e.g. DateTable" onkeydown="tagKeydown(event,'calcTable')"/><button onclick="addTag('calcTable')">+</button></div>
+      <div class="tag-list" id="calcTable-tags"><span class="tag-empty">None added yet</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">DAX Measures</div>
+  <div class="card">
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Enter exactly as used in model — e.g. <code style="background:var(--surface3);padding:2px 5px;border-radius:4px;">[Total Sales]</code></p>
+    <div class="list-editor">
+      <div class="list-editor-input"><input type="text" id="measureInput" placeholder="e.g. [Total Sales]" onkeydown="tagKeydown(event,'measure')"/><button onclick="addTag('measure')">+</button></div>
+      <div class="tag-list" id="measure-tags"><span class="tag-empty">None added yet</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">Calculated Columns</div>
+  <div class="card">
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Format: <code style="background:var(--surface3);padding:2px 5px;border-radius:4px;">TableName.ColumnName</code></p>
+    <div class="list-editor">
+      <div class="list-editor-input"><input type="text" id="calcColInput" placeholder="e.g. FactSales.GrossProfit" onkeydown="tagKeydown(event,'calcCol')"/><button onclick="addTag('calcCol')">+</button></div>
+      <div class="tag-list" id="calcCol-tags"><span class="tag-empty">None added yet</span></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(3)">Next: Test Options →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 3 – TEST OPTIONS
+══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-3">
+  <div class="section-title">Select Test Suites</div>
+  <div class="card">
+    <div class="toggle-row"><label>✅ TC-01 · Row Count Validation</label><label class="toggle"><input type="checkbox" id="t_rowcount" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-02 · DAX Measure Validation</label><label class="toggle"><input type="checkbox" id="t_dax" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-03 · Schema Validation</label><label class="toggle"><input type="checkbox" id="t_schema" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-04 · NULL / Blank Key Counts</label><label class="toggle"><input type="checkbox" id="t_null" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-05 · Year Partition Distribution</label><label class="toggle"><input type="checkbox" id="t_partition" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-06 · Performance Benchmark</label><label class="toggle"><input type="checkbox" id="t_perf" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-07 · Data Freshness</label><label class="toggle"><input type="checkbox" id="t_fresh" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>✅ TC-08 · Calculated Column Spot-Check</label><label class="toggle"><input type="checkbox" id="t_calccol" checked/><span class="toggle-slider"></span></label></div>
+  </div>
+
+  <div class="section-title">Tolerance &amp; Performance Settings</div>
+  <div class="card">
+    <div class="card-grid">
+      <div class="field"><label>Measure Tolerance %</label><input type="number" id="tolerance" value="0.01" min="0" max="5" step="0.001"/></div>
+      <div class="field"><label>Performance Threshold (ratio)</label><input type="number" id="perfThreshold" value="1.5" min="1" max="5" step="0.1"/></div>
+      <div class="field"><label>Benchmark Runs (avg)</label><input type="number" id="perfRuns" value="3" min="1" max="10"/></div>
+      <div class="field"><label>Spot-Check Sample Size</label><input type="number" id="sampleSize" value="100" min="10" max="10000"/></div>
+    </div>
+  </div>
+
+  <div class="section-title">Output Options</div>
+  <div class="card">
+    <div class="toggle-row"><label>Generate Python test runner script (.py)</label><label class="toggle"><input type="checkbox" id="out_py" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>Generate test case document (.xlsx)</label><label class="toggle"><input type="checkbox" id="out_xlsx" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>Include credentials in script</label><label class="toggle"><input type="checkbox" id="out_creds" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>Generate GitHub Actions workflow (.yml)</label><label class="toggle"><input type="checkbox" id="out_ci" checked/><span class="toggle-slider"></span></label></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(4)">Next: Generate →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 4 – GENERATE
+══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-4">
+  <div class="section-title">Configuration Summary</div>
+  <div class="card" id="summary-card"></div>
+
+  <div class="section-title">Generate Outputs</div>
+  <div class="card">
+    <div class="progress-bar-wrap" id="gen-progress-wrap" style="display:none"><div class="progress-bar" id="gen-progress"></div></div>
+    <div id="status-log" class="status-log" style="display:none"></div>
+    <div id="gen-downloads" style="display:none;margin-top:20px;"></div>
+    <button class="generate-btn" id="gen-btn" onclick="runGenerate()">⚡ Generate Test Artefacts</button>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(5)" id="go-results-btn" disabled>View Results Preview →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     STEP 5 – RESULTS PREVIEW
+══════════════════════════════════════════════════ -->
+<div class="panel" id="panel-5">
+  <div class="section-title">Test Scope Preview</div>
+  <div class="info-box">
+    <span class="icon">ℹ</span>
+    <span>This shows your full test scope. Run the generated <strong style="color:var(--accent)">.py script</strong> against live sources to see actual pass/fail results.</span>
+  </div>
+  <div class="results-grid" id="results-stats">
+    <div class="result-stat stat-total"><div class="big" id="rs-total">—</div><div class="lbl">Total Tests</div></div>
+    <div class="result-stat stat-pass"><div class="big" id="rs-pass">—</div><div class="lbl">Automated</div></div>
+    <div class="result-stat stat-fail"><div class="big" id="rs-fail">—</div><div class="lbl">Manual</div></div>
+    <div class="result-stat stat-error"><div class="big" id="rs-error">—</div><div class="lbl">Objects Covered</div></div>
+  </div>
+  <div class="card">
+    <div class="results-table-wrap">
+      <table id="results-table">
+        <thead><tr><th>Test ID</th><th>Test Name</th><th>Category</th><th>Type</th><th>Priority</th><th>Status</th></tr></thead>
+        <tbody id="results-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goStep(4)">← Back</button>
+    <button class="btn btn-primary" onclick="goStep(1)">↺ New Configuration</button>
+  </div>
+</div>
 
 </div><!-- /shell -->
-
 <script>
-// ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
 // STATE
-// ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
 const state = {
-  tags: { fact:[], dim:[], calcTable:[], measure:[], calcCol:[] },
-  currentStep: 1,
-  generated: false,
+  tags: {fact:[],dim:[],calcTable:[],measure:[],calcCol:[]},
+  auth: {aas:'user', fab:'user'},
+  currentStep:1, generated:false
 };
 
-// ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
 // NAVIGATION
-// ═══════════════════════════════════════════════════════════════════════════
-function goStep(n) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(`panel-${n}`).classList.add('active');
-  document.getElementById(`nav-${n}`).classList.add('active');
-  state.currentStep = n;
-  if (n === 4) buildSummary();
-  if (n === 5) buildResultsPreview();
+// ═══════════════════════════════════════════════════════════
+function goStep(n){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.getElementById('nav-'+n).classList.add('active');
+  state.currentStep=n;
+  if(n===4) buildSummary();
+  if(n===5) buildResultsPreview();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 1 – VALIDATION & PREVIEWS
-// ═══════════════════════════════════════════════════════════════════════════
-function validateStep1() {
-  const ok = v('modelName') && v('aasRegion') && v('aasServer') && v('aasDb');
-  document.getElementById('step1-next').disabled = !ok;
+// ═══════════════════════════════════════════════════════════
+// AUTH TABS
+// ═══════════════════════════════════════════════════════════
+function setAuth(prefix, type, btn){
+  state.auth[prefix] = type;
+  // update tab active state
+  document.querySelectorAll(`#${prefix}-auth-tabs .auth-tab`).forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  // show/hide fields
+  ['user','mfa','sp'].forEach(t=>{
+    document.querySelectorAll(`.${prefix}-auth-${t}`).forEach(el=>{
+      el.style.display = (t===type) ? '' : 'none';
+    });
+  });
   updatePreviews();
 }
 
-function v(id) { return (document.getElementById(id)?.value || '').trim(); }
+// ═══════════════════════════════════════════════════════════
+// STEP 1 VALIDATION + PREVIEWS
+// ── validateStep1  : only updates the Next button state
+// ── updatePreviews : only rebuilds connection string previews
+// ── onStep1Input   : called by all Step 1 inputs — runs both
+//                    without either function calling the other
+// ═══════════════════════════════════════════════════════════
+function v(id){ return (document.getElementById(id)?.value||'').trim(); }
 
-function toggleAuthFields(prefix) {
-  const type = document.getElementById(`${prefix}AuthType`).value;
-  const userPass = type === 'user';
-  ['user','pass'].forEach(f => {
-    document.getElementById(`${prefix}-${f}-field`).style.display = userPass ? '' : 'none';
-  });
-  ['sp','secret'].forEach(f => {
-    document.getElementById(`${prefix}-${f}-field`).style.display = userPass ? 'none' : '';
-  });
+function validateStep1(){
+  const ok = v('modelName') && v('aasRegion') && v('aasServer') && v('aasDb');
+  document.getElementById('step1-next').disabled = !ok;
 }
 
-function updatePreviews() {
+function buildConnStr(prefix){
+  if(prefix==='aas'){
+    const r=v('aasRegion')||'<region>', s=v('aasServer')||'<server>', db=v('aasDb')||'<db>';
+    const base=`Provider=MSOLAP;\nData Source=asazure://${r}.asazure.windows.net/${s};\nInitial Catalog=${db};`;
+    if(state.auth.aas==='mfa')  return base+`\nAuthentication=ActiveDirectoryInteractive;\nUser ID=${v('aasMfaUser')||'<user>'};`;
+    if(state.auth.aas==='sp')   return base+`\nAuthentication=ActiveDirectoryServicePrincipal;\nUser ID=${v('aasClientId')||'<clientid>'}@${v('tenantId')||'<tenantid>'};\nPassword=<client_secret>;`;
+    return base+`\nUser ID=${v('aasUser')||'<user>'};\nPassword=<password>;`;
+  } else {
+    const ws=v('fabWorkspace')||'<workspace>', ds=v('fabDataset')||'<dataset>';
+    const base=`Provider=MSOLAP;\nData Source=powerbi://api.powerbi.com/v1.0/myorg/${ws};\nInitial Catalog=${ds};`;
+    if(state.auth.fab==='mfa')  return base+`\nAuthentication=ActiveDirectoryInteractive;\nUser ID=${v('fabMfaUser')||'<user>'};`;
+    if(state.auth.fab==='sp')   return base+`\nAuthentication=ActiveDirectoryServicePrincipal;\nUser ID=${v('fabClientId')||'<clientid>'}@${v('tenantId')||'<tenantid>'};\nPassword=<client_secret>;`;
+    return base+`\nUser ID=${v('fabUser')||'<user>'};\nPassword=<password>;`;
+  }
+}
+
+function updatePreviews(){
+  // Rebuilds preview textareas only — never calls validateStep1
+  document.getElementById('aasPreview').value = buildConnStr('aas');
+  document.getElementById('fabPreview').value = buildConnStr('fab');
+  refreshExtractionPreview();
+}
+
+// Single entry-point called by all oninput/onchange in Step 1
+function onStep1Input(){
   validateStep1();
-  const region = v('aasRegion'), server = v('aasServer'), db = v('aasDb');
-  document.getElementById('aasPreview').value =
-    `Provider=MSOLAP;\nData Source=asazure://${region||'<region>'}.asazure.windows.net/${server||'<server>'};\nInitial Catalog=${db||'<database>'};\nUser ID=<user>;\nPassword=<password>;`;
-
-  const ws = v('fabWorkspace'), ds = v('fabDataset');
-  document.getElementById('fabPreview').value =
-    `Provider=MSOLAP;\nData Source=powerbi://api.powerbi.com/v1.0/myorg/${ws||'<workspace>'};\nInitial Catalog=${ds||'<dataset>'};\nUser ID=<user>;\nPassword=<password>;`;
+  updatePreviews();
 }
+
+// Run once on page load to initialise previews
 updatePreviews();
 
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 2 – TAG EDITORS
-// ═══════════════════════════════════════════════════════════════════════════
-function addTag(type) {
-  const input = document.getElementById(`${type}Input`);
-  const val = input.value.trim();
-  if (!val || state.tags[type].includes(val)) { input.value=''; return; }
+// ═══════════════════════════════════════════════════════════
+// EXTRACT PANEL
+// ═══════════════════════════════════════════════════════════
+function toggleExtract(){
+  const hdr=document.getElementById('extract-toggle');
+  const body=document.getElementById('extract-body');
+  hdr.classList.toggle('open');
+  body.classList.toggle('open');
+  if(body.classList.contains('open')) refreshExtractionPreview();
+}
+
+function setExtractMode(mode, btn){
+  document.querySelectorAll('.extract-mode-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.extract-sub').forEach(s=>s.classList.remove('active'));
+  document.getElementById('extract-sub-'+mode).classList.add('active');
+  if(mode==='preview') refreshExtractionPreview();
+}
+
+function refreshExtractionPreview(){
+  const el = document.getElementById('script-preview-content');
+  if(!el) return;
+  el.innerHTML = syntaxHL(buildExtractionScript());
+}
+
+function syntaxHL(code){
+  return code
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(#.*)/g,'<span class="cm">$1</span>')
+    .replace(/\b(import|from|def|if|for|try|except|print|return|as|in|not|and|or|with|open)\b/g,'<span class="kw">$1</span>')
+    .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g,'<span class="st">$1</span>')
+    .replace(/\b(\d+\.?\d*)\b/g,'<span class="num">$1</span>');
+}
+
+function buildExtractionScript(){
+  const modelName = v('modelName')||'<ModelName>';
+  const region    = v('aasRegion')||'<region>';
+  const server    = v('aasServer')||'<server>';
+  const db        = v('aasDb')||'<database>';
+  const tenant    = v('tenantId')||'<tenant-id>';
+  const authType  = state.auth.aas;
+  const user      = authType==='mfa' ? (v('aasMfaUser')||'<user@domain.com>')
+                  : authType==='sp'  ? (v('aasClientId')||'<client-id>')
+                  : (v('aasUser')||'<user@domain.com>');
+
+  const installLine = authType==='mfa' || authType==='sp'
+    ? 'pip install pyodbc pandas colorama msal'
+    : 'pip install pyodbc pandas colorama';
+
+  let authBlock = '';
+  if(authType==='user'){
+    authBlock = `CONN_STR = (
+    "Provider=MSOLAP;"
+    "Data Source=asazure://${region}.asazure.windows.net/${server};"
+    "Initial Catalog=${db};"
+    "User ID=${user};"
+    "Password=<your_password>;"
+)`;
+  } else if(authType==='mfa'){
+    authBlock = `# Entra MFA — interactive browser pop-up at runtime
+import msal, struct, base64
+
+def get_mfa_token():
+    app = msal.PublicClientApplication(
+        "7f67af8a-fedc-4b08-8b4e-aa968561d537",  # SSAS client ID
+        authority="https://login.microsoftonline.com/${tenant}"
+    )
+    scopes = ["https://*.asazure.windows.net/.default"]
+    result = app.acquire_token_interactive(scopes=scopes, login_hint="${user}")
+    if "access_token" not in result:
+        raise Exception(f"MFA auth failed: {result.get('error_description')}")
+    return result["access_token"]
+
+token = get_mfa_token()
+CONN_STR = (
+    "Provider=MSOLAP;"
+    "Data Source=asazure://${region}.asazure.windows.net/${server};"
+    "Initial Catalog=${db};"
+    f"Password={token};"
+    "Persist Security Info=True;"
+    "Impersonation Level=Impersonate;"
+)`;
+  } else {
+    authBlock = `# Service Principal auth
+import msal
+
+def get_sp_token():
+    app = msal.ConfidentialClientApplication(
+        "${user}",
+        authority="https://login.microsoftonline.com/${tenant}",
+        client_credential="<client_secret>"
+    )
+    result = app.acquire_token_for_client(
+        scopes=["https://*.asazure.windows.net/.default"]
+    )
+    if "access_token" not in result:
+        raise Exception(f"SP auth failed: {result.get('error_description')}")
+    return result["access_token"]
+
+token = get_sp_token()
+CONN_STR = (
+    "Provider=MSOLAP;"
+    "Data Source=asazure://${region}.asazure.windows.net/${server};"
+    "Initial Catalog=${db};"
+    f"Password={token};"
+    "Persist Security Info=True;"
+)`;
+  }
+
+  return `"""
+extract_aas_objects.py
+Auto-generated by PBI Migration Test Runner UI
+Model  : ${modelName}
+Source : asazure://${region}.asazure.windows.net/${server}
+Auth   : ${authType==='mfa'?'Microsoft Entra MFA':authType==='sp'?'Service Principal':'User/Password'}
+
+Requirements:
+    ${installLine}
+"""
+
+import pyodbc, pandas as pd, sys
+from datetime import datetime
+from colorama import Fore, Style, init
+init(autoreset=True)
+
+MODEL_NAME = "${modelName}"
+
+${authBlock}
+
+def run(conn, sql):
+    cur = conn.cursor(); cur.execute(sql)
+    cols = [d[0] for d in cur.description]
+    return pd.DataFrame([list(r) for r in cur.fetchall()], columns=cols)
+
+print(f"\\nConnecting to AAS: ${server}/${db}...")
+try:
+    conn = pyodbc.connect(CONN_STR, timeout=30)
+    print(f"{Fore.GREEN}✓ Connected{Style.RESET_ALL}")
+except Exception as e:
+    print(f"{Fore.RED}✗ Connection failed: {e}{Style.RESET_ALL}"); sys.exit(1)
+
+frames = []
+
+# Fact & Dimension tables
+tables = run(conn, """
+    SELECT [Name], [SystemFlags] FROM $SYSTEM.TMSCHEMA_TABLES
+    WHERE [IsHidden] = FALSE() AND [SystemFlags] = 0
+""")
+tables["type"] = tables["Name"].apply(
+    lambda n: "fact" if n.lower().startswith("fact") else "dim"
+)
+frames.append(tables[["type","Name"]].rename(columns={"Name":"name"}))
+print(f"  Tables found: {Fore.CYAN}{len(tables)}{Style.RESET_ALL}")
+
+# Calculated tables
+ct = run(conn, "SELECT [Name] FROM $SYSTEM.TMSCHEMA_TABLES WHERE [SystemFlags] = 2")
+ct["type"] = "calc_table"
+frames.append(ct[["type","Name"]].rename(columns={"Name":"name"}))
+print(f"  Calc tables : {Fore.CYAN}{len(ct)}{Style.RESET_ALL}")
+
+# Measures
+meas = run(conn, "SELECT [Name] FROM $SYSTEM.TMSCHEMA_MEASURES ORDER BY [Name]")
+meas["name"] = "[" + meas["Name"] + "]"
+meas["type"] = "measure"
+frames.append(meas[["type","name"]])
+print(f"  Measures    : {Fore.CYAN}{len(meas)}{Style.RESET_ALL}")
+
+# Calculated columns
+cc = run(conn, """
+    SELECT T.[Name] AS tbl, C.[ExplicitName] AS col
+    FROM $SYSTEM.TMSCHEMA_COLUMNS C
+    JOIN $SYSTEM.TMSCHEMA_TABLES T ON C.[TableID] = T.[ID]
+    WHERE C.[Type] = 2 AND T.[IsHidden] = FALSE()
+""")
+cc["name"] = cc["tbl"] + "." + cc["col"]
+cc["type"] = "calc_column"
+frames.append(cc[["type","name"]])
+print(f"  Calc columns: {Fore.CYAN}{len(cc)}{Style.RESET_ALL}")
+
+conn.close()
+
+result = pd.concat(frames, ignore_index=True)[["type","name"]]
+ts  = datetime.now().strftime("%Y%m%d")
+out = f"{MODEL_NAME}_objects_{ts}.csv"
+result.to_csv(out, index=False)
+
+print(f"\\n{Fore.GREEN}✓ Exported {len(result)} objects → {out}{Style.RESET_ALL}")
+print(result["type"].value_counts().to_string())
+print(f"\\nUpload {out} in the PBI Migration Test Runner UI (Step 2)")
+`;
+}
+
+function downloadExtractionScript(){
+  const modelName = v('modelName')||'extract';
+  downloadBlob(buildExtractionScript(), `${modelName}_extract_aas_objects.py`, 'text/x-python');
+}
+
+function copyScriptToClipboard(){
+  navigator.clipboard.writeText(buildExtractionScript()).then(()=>{
+    const btn = event.target;
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy to Clipboard',2000);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// STEP 2 TAG EDITORS
+// ═══════════════════════════════════════════════════════════
+function addTag(type){
+  const input=document.getElementById(type+'Input');
+  const val=input.value.trim();
+  if(!val||state.tags[type].includes(val)){input.value='';return;}
   state.tags[type].push(val);
   renderTags(type);
-  input.value = '';
-  input.focus();
+  input.value='';input.focus();
 }
-
-function removeTag(type, val) {
-  state.tags[type] = state.tags[type].filter(t => t !== val);
+function removeTag(type,val){
+  state.tags[type]=state.tags[type].filter(t=>t!==val);
   renderTags(type);
 }
-
-function renderTags(type) {
-  const container = document.getElementById(`${type}-tags`);
-  if (!state.tags[type].length) {
-    container.innerHTML = '<span class="tag-empty">None added yet</span>';
-    return;
-  }
-  container.innerHTML = state.tags[type].map(t =>
-    `<span class="tag">${t}<span class="del" onclick="removeTag('${type}','${t.replace(/'/g,"\\'")}')">&times;</span></span>`
-  ).join('');
+function renderTags(type){
+  const c=document.getElementById(type+'-tags');
+  if(!state.tags[type].length){c.innerHTML='<span class="tag-empty">None added yet</span>';return;}
+  c.innerHTML=state.tags[type].map(t=>`<span class="tag">${t}<span class="del" onclick="removeTag('${type}','${t.replace(/'/g,"\\'")}')">&times;</span></span>`).join('');
 }
+function tagKeydown(e,type){if(e.key==='Enter'){e.preventDefault();addTag(type);}}
 
-function tagKeydown(e, type) {
-  if (e.key === 'Enter') { e.preventDefault(); addTag(type); }
-}
-
-// CSV Upload
-function handleCSVUpload(e) {
-  const file = e.target.files[0]; if (!file) return;
-  document.getElementById('csv-chip').innerHTML =
-    `<div class="file-chip">📄 ${file.name}</div>`;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const lines = ev.target.result.split('\n').slice(1);
-    lines.forEach(line => {
-      const parts = line.split(',');
-      if (parts.length < 2) return;
-      const type = parts[0].trim().toLowerCase();
-      const name = parts.slice(1).join(',').trim().replace(/^"|"$/g,'');
-      if (!name) return;
-      const map = {fact:'fact',dim:'dim',measure:'measure',
-                   calc_table:'calcTable',calc_column:'calcCol'};
-      const key = map[type];
-      if (key && !state.tags[key].includes(name)) {
-        state.tags[key].push(name);
-        renderTags(key);
-      }
+function handleCSVUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  document.getElementById('csv-chip').innerHTML=`<div class="file-chip">📄 ${file.name}</div>`;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const lines=ev.target.result.split('\n').slice(1);
+    const counts={fact:0,dim:0,measure:0,calc_table:0,calc_column:0};
+    lines.forEach(line=>{
+      const parts=line.split(',');if(parts.length<2)return;
+      const type=parts[0].trim().toLowerCase();
+      const name=parts.slice(1).join(',').trim().replace(/^"|"$/g,'');
+      if(!name)return;
+      const map={fact:'fact',dim:'dim',measure:'measure',calc_table:'calcTable',calc_column:'calcCol'};
+      const key=map[type];
+      if(key&&!state.tags[key].includes(name)){state.tags[key].push(name);counts[type]=(counts[type]||0)+1;}
     });
+    ['fact','dim','calcTable','measure','calcCol'].forEach(t=>renderTags(t));
+    const total=Object.values(counts).reduce((a,b)=>a+b,0);
+    const sumEl=document.getElementById('upload-summary');
+    document.getElementById('upload-summary-text').textContent=
+      `Imported ${total} objects: ${counts.fact||0} fact, ${counts.dim||0} dim, ${counts.measure||0} measures, ${counts.calc_table||0} calc tables, ${counts.calc_column||0} calc columns`;
+    sumEl.style.display='flex';
   };
   reader.readAsText(file);
 }
 
-function downloadTemplate() {
-  const csv = `type,name\nfact,FactSales\nfact,FactBudget\ndim,DimCustomer\ndim,DimProduct\ndim,DimDate\nmeasure,[Total Sales]\nmeasure,[Gross Margin]\nmeasure,[Customer Count]\ncalc_table,DateTable\ncalc_column,FactSales.GrossProfit\n`;
-  downloadBlob(csv, 'pbi_objects_template.csv', 'text/csv');
+function downloadTemplate(){
+  const csv=`type,name\nfact,FactSales\nfact,FactBudget\ndim,DimCustomer\ndim,DimProduct\ndim,DimDate\nmeasure,[Total Sales]\nmeasure,[Gross Margin %]\nmeasure,[Customer Count]\ncalc_table,DateTable\ncalc_column,FactSales.GrossProfit\n`;
+  downloadBlob(csv,'pbi_objects_template.csv','text/csv');
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 4 – SUMMARY
-// ═══════════════════════════════════════════════════════════════════════════
-function buildSummary() {
-  const modelName = v('modelName') || '—';
-  const totalObjs = Object.values(state.tags).flat().length;
-  document.getElementById('summary-card').innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Model Name</div>
-        <div style="font-family:var(--font-mono);color:var(--accent);font-size:14px;">${modelName}</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">AAS Source</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${v('aasDb')||'—'} @ ${v('aasServer')||'—'}</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Fabric Target</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${v('fabDataset')||'—'} @ ${v('fabWorkspace')||'—'}</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Fact Tables</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${state.tags.fact.length} configured</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Dim Tables</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${state.tags.dim.length} configured</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Measures</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${state.tags.measure.length} configured</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Tolerance</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${v('tolerance')||'0.01'}%</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Total Objects</div>
-        <div style="font-family:var(--font-mono);font-size:13px;">${totalObjs} data objects</div>
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Output Prefix</div>
-        <div style="font-family:var(--font-mono);color:var(--orange);font-size:13px;">${modelName}_</div>
-      </div>
-    </div>`;
+// ═══════════════════════════════════════════════════════════
+// STEP 4 SUMMARY
+// ═══════════════════════════════════════════════════════════
+function buildSummary(){
+  const mn=v('modelName')||'—';
+  const total=Object.values(state.tags).flat().length;
+  const authLabel=(p)=>({user:'User/Password',mfa:'Entra MFA',sp:'Service Principal'}[state.auth[p]]);
+  document.getElementById('summary-card').innerHTML=`
+  <div class="card-grid-3">
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Model Name</div><div style="font-family:var(--font-mono);color:var(--accent);font-size:14px">${mn}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">AAS Source</div><div style="font-family:var(--font-mono);font-size:12px">${v('aasDb')||'—'} @ ${v('aasServer')||'—'}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Fabric Target</div><div style="font-family:var(--font-mono);font-size:12px">${v('fabDataset')||'—'} @ ${v('fabWorkspace')||'—'}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">AAS Auth</div><div style="font-family:var(--font-mono);color:var(--purple);font-size:12px">${authLabel('aas')}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Fabric Auth</div><div style="font-family:var(--font-mono);color:var(--purple);font-size:12px">${authLabel('fab')}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Output Prefix</div><div style="font-family:var(--font-mono);color:var(--orange);font-size:12px">${mn}_</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Fact Tables</div><div style="font-family:var(--font-mono);font-size:12px">${state.tags.fact.length}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Dim Tables</div><div style="font-family:var(--font-mono);font-size:12px">${state.tags.dim.length}</div></div>
+    <div><div style="font-size:11px;color:var(--text2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px">Measures</div><div style="font-family:var(--font-mono);font-size:12px">${state.tags.measure.length}</div></div>
+  </div>`;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 4 – GENERATE
-// ═══════════════════════════════════════════════════════════════════════════
-async function runGenerate() {
-  const btn = document.getElementById('gen-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Generating…';
+// ═══════════════════════════════════════════════════════════
+// STEP 4 GENERATE
+// ═══════════════════════════════════════════════════════════
+async function runGenerate(){
+  const btn=document.getElementById('gen-btn');
+  btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Generating…';
+  const log=document.getElementById('status-log');
+  const prog=document.getElementById('gen-progress');
+  document.getElementById('gen-progress-wrap').style.display='block';
+  log.style.display='block'; log.innerHTML='';
+  document.getElementById('gen-downloads').style.display='none';
 
-  const log   = document.getElementById('status-log');
-  const prog  = document.getElementById('gen-progress');
-  const progW = document.getElementById('gen-progress-wrap');
-  const dlDiv = document.getElementById('gen-downloads');
-
-  log.style.display = 'block';
-  progW.style.display = 'block';
-  log.innerHTML = '';
-  dlDiv.style.display = 'none';
-
-  function addLog(msg, cls='log-info') {
-    const t = new Date().toLocaleTimeString('en-GB',{hour12:false});
-    log.innerHTML += `<div class="log-line"><span class="log-time">${t}</span><span class="${cls}">${msg}</span></div>`;
-    log.scrollTop = log.scrollHeight;
+  function addLog(msg,cls='log-info'){
+    const t=new Date().toLocaleTimeString('en-GB',{hour12:false});
+    log.innerHTML+=`<div class="log-line"><span class="log-time">${t}</span><span class="${cls}">${msg}</span></div>`;
+    log.scrollTop=log.scrollHeight;
   }
+  async function step(pct,delay,msg,cls){await pause(delay);prog.style.width=pct+'%';addLog(msg,cls);}
 
-  async function step(pct, delay, msg, cls) {
-    await pause(delay);
-    prog.style.width = pct + '%';
-    addLog(msg, cls);
+  await step(5,200,'⟳  Validating configuration…','log-info');
+  await step(15,400,'✓  Model: '+(v('modelName')||'unnamed'),'log-pass');
+  await step(22,300,'✓  AAS auth: '+({user:'User/Password',mfa:'Entra MFA',sp:'Service Principal'}[state.auth.aas]),'log-purple');
+  await step(30,300,'✓  Fabric auth: '+({user:'User/Password',mfa:'Entra MFA',sp:'Service Principal'}[state.auth.fab]),'log-purple');
+  await step(40,350,'✓  Connection strings built','log-pass');
+  await step(50,400,`⟳  Processing ${Object.values(state.tags).flat().length} data objects…`,'log-info');
+  await step(58,300,`✓  ${state.tags.fact.length} fact, ${state.tags.dim.length} dim tables`,'log-pass');
+  await step(65,250,`✓  ${state.tags.measure.length} measures, ${state.tags.calcCol.length} calc cols`,'log-pass');
+
+  const mn=v('modelName')||'PBIModel';
+  const ts=new Date().toISOString().slice(0,10);
+  const prefix=`${mn}_${ts}`;
+  const files=[];
+
+  if(document.getElementById('out_py').checked){
+    await step(73,400,'⟳  Generating test runner script…','log-info');
+    files.push({name:`${prefix}_test_runner.py`,content:generateTestRunnerScript(),mime:'text/x-python'});
+    await step(82,300,`✓  ${prefix}_test_runner.py ready`,'log-pass');
   }
-
-  await step(5,  200, '⟳  Validating configuration…', 'log-info');
-  await step(15, 400, '✓  Model name: ' + (v('modelName')||'unnamed'), 'log-pass');
-  await step(25, 350, '✓  AAS connection string built', 'log-pass');
-  await step(35, 350, '✓  Fabric connection string built', 'log-pass');
-  await step(45, 400, `⟳  Processing ${Object.values(state.tags).flat().length} data objects…`, 'log-info');
-
-  const facts    = state.tags.fact.length;
-  const dims     = state.tags.dim.length;
-  const measures = state.tags.measure.length;
-
-  await step(55, 400, `✓  ${facts} fact table(s) registered`, facts ? 'log-pass' : 'log-warn');
-  await step(62, 300, `✓  ${dims} dimension table(s) registered`, dims  ? 'log-pass' : 'log-warn');
-  await step(70, 300, `✓  ${measures} measure(s) registered`, measures ? 'log-pass' : 'log-warn');
-
-  const modelName = v('modelName') || 'PBIModel';
-  const ts = new Date().toISOString().slice(0,10);
-  const prefix = `${modelName}_${ts}`;
-
-  const files = [];
-
-  if (document.getElementById('out_py').checked) {
-    await step(78, 400, '⟳  Generating Python test runner script…', 'log-info');
-    const pyCode = generatePythonScript();
-    files.push({ name: `${prefix}_test_runner.py`, content: pyCode, mime:'text/x-python' });
-    await step(84, 300, `✓  ${prefix}_test_runner.py ready`, 'log-pass');
+  if(document.getElementById('out_ci').checked){
+    await step(88,300,'⟳  Generating GitHub Actions workflow…','log-info');
+    files.push({name:`${prefix}_ci_workflow.yml`,content:generateCIYml(prefix),mime:'text/yaml'});
+    await step(93,200,`✓  ${prefix}_ci_workflow.yml ready`,'log-pass');
   }
+  await step(100,300,'✅  All artefacts generated!','log-pass');
 
-  if (document.getElementById('out_ci').checked) {
-    await step(88, 300, '⟳  Generating GitHub Actions workflow…', 'log-info');
-    const yml = generateCIYml(prefix);
-    files.push({ name: `${prefix}_ci_workflow.yml`, content: yml, mime:'text/yaml' });
-    await step(92, 200, `✓  ${prefix}_ci_workflow.yml ready`, 'log-pass');
-  }
-
-  await step(96, 300, '⟳  Packaging outputs…', 'log-info');
-  await step(100, 300, '✅  All artefacts generated successfully!', 'log-pass');
-
-  // build download cards
-  dlDiv.style.display = 'block';
-  dlDiv.innerHTML = '';
-  files.forEach(f => {
-    const card = document.createElement('div');
-    card.className = 'download-card';
-    card.style.marginBottom = '12px';
-    card.innerHTML = `
+  const dlDiv=document.getElementById('gen-downloads');
+  dlDiv.style.display='block'; dlDiv.innerHTML='';
+  files.forEach(f=>{
+    const isPy=f.mime==='text/x-python';
+    const card=document.createElement('div');
+    card.className='download-card'+(isPy?'':' purple');
+    card.innerHTML=`
       <div class="download-info">
-        <h3>📄 ${f.name}</h3>
-        <p>${f.mime === 'text/x-python' ? 'Python automation script — run against live data sources' : 'GitHub Actions CI/CD workflow — drop into .github/workflows/'}</p>
+        <h3 style="color:${isPy?'var(--green)':'var(--purple)'}">📄 ${f.name}</h3>
+        <p>${isPy?'Python script — run against live sources to get real results':'GitHub Actions CI/CD — place in .github/workflows/'}</p>
       </div>
-      <button class="btn btn-primary" onclick="downloadBlob(${JSON.stringify(f.content)}, ${JSON.stringify(f.name)}, ${JSON.stringify(f.mime)})">
-        ⬇ Download
-      </button>`;
+      <button class="btn ${isPy?'btn-green':'btn-purple'}" onclick="downloadBlob(${JSON.stringify(f.content)},${JSON.stringify(f.name)},${JSON.stringify(f.mime)})">⬇ Download</button>`;
     dlDiv.appendChild(card);
   });
 
-  // mark done
-  state.generated = true;
-  document.getElementById('nav-1').classList.add('done');
-  document.getElementById('nav-2').classList.add('done');
-  document.getElementById('nav-3').classList.add('done');
-  document.getElementById('nav-4').classList.add('done');
-  document.getElementById('go-results-btn').disabled = false;
-
-  btn.innerHTML = '✓ Generated – Re-run';
-  btn.disabled = false;
+  state.generated=true;
+  [1,2,3,4].forEach(n=>document.getElementById('nav-'+n).classList.add('done'));
+  document.getElementById('go-results-btn').disabled=false;
+  btn.innerHTML='✓ Re-generate'; btn.disabled=false;
 }
+function pause(ms){return new Promise(r=>setTimeout(r,ms));}
 
-function pause(ms) { return new Promise(r => setTimeout(r, ms)); }
+// ═══════════════════════════════════════════════════════════
+// PYTHON TEST RUNNER GENERATOR
+// ═══════════════════════════════════════════════════════════
+function generateTestRunnerScript(){
+  const mn=v('modelName')||'PBIModel';
+  const prepared=v('preparedBy')||'Auto-generated';
+  const region=v('aasRegion')||'<region>';
+  const aasServer=v('aasServer')||'<server>';
+  const aasDb=v('aasDb')||'<database>';
+  const fabWs=v('fabWorkspace')||'<workspace>';
+  const fabDs=v('fabDataset')||'<dataset>';
+  const tenant=v('tenantId')||'<tenant-id>';
+  const tol=v('tolerance')||'0.01';
+  const perf=v('perfThreshold')||'1.5';
+  const runs=v('perfRuns')||'3';
+  const sample=v('sampleSize')||'100';
+  const inclCreds=document.getElementById('out_creds').checked;
+  const ts=new Date().toISOString().slice(0,10);
 
-// ═══════════════════════════════════════════════════════════════════════════
-// PYTHON SCRIPT GENERATOR
-// ═══════════════════════════════════════════════════════════════════════════
-function generatePythonScript() {
-  const modelName     = v('modelName') || 'PBIModel';
-  const preparedBy    = v('preparedBy') || 'Auto-generated';
-  const region        = v('aasRegion') || '<region>';
-  const aasServer     = v('aasServer') || '<server>';
-  const aasDb         = v('aasDb')     || '<database>';
-  const fabWs         = v('fabWorkspace') || '<workspace>';
-  const fabDs         = v('fabDataset')   || '<dataset>';
-  const tolerance     = v('tolerance')    || '0.01';
-  const perfThresh    = v('perfThreshold') || '1.5';
-  const perfRuns      = v('perfRuns')     || '3';
-  const sampleSize    = v('sampleSize')   || '100';
-  const includeCreds  = document.getElementById('out_creds').checked;
+  const factList=JSON.stringify(state.tags.fact.length?state.tags.fact:['FactSales']);
+  const dimList=JSON.stringify(state.tags.dim.length?state.tags.dim:['DimCustomer','DimDate']);
+  const measList=JSON.stringify(state.tags.measure.length?state.tags.measure.map(m=>[m,m.replace(/[\[\]]/g,'')]) : [['[Total Sales]','Total Sales']]);
+  const ccList=JSON.stringify(state.tags.calcCol);
 
-  const factList  = JSON.stringify(state.tags.fact.length  ? state.tags.fact  : ['FactSales']);
-  const dimList   = JSON.stringify(state.tags.dim.length   ? state.tags.dim   : ['DimCustomer','DimDate']);
-  const measList  = JSON.stringify(state.tags.measure.length ? state.tags.measure.map(m => [m, m.replace(/[\[\]]/g,'')]) : [['[Total Sales]','Total Sales']]);
-  const ctList    = JSON.stringify(state.tags.calcTable);
-  const ccList    = JSON.stringify(state.tags.calcCol);
+  // Auth blocks builder
+  function authBlock(prefix, connDataSource){
+    const authType=state.auth[prefix];
+    const user = authType==='mfa'
+      ? (prefix==='aas'?v('aasMfaUser'):v('fabMfaUser'))||'<user@domain.com>'
+      : authType==='sp'
+      ? (prefix==='aas'?v('aasClientId'):v('fabClientId'))||'<client-id>'
+      : (prefix==='aas'?v('aasUser'):v('fabUser'))||'<user@domain.com>';
 
-  const aasCred  = includeCreds
-    ? `"Provider=MSOLAP;Data Source=asazure://${region}.asazure.windows.net/${aasServer};Initial Catalog=${aasDb};User ID=<user>;Password=<password>;"`
-    : `os.environ.get("AAS_CONN_STR", "Provider=MSOLAP;Data Source=asazure://${region}.asazure.windows.net/${aasServer};Initial Catalog=${aasDb};User ID=<user>;Password=<password>;")`;
-  const fabCred  = includeCreds
-    ? `"Provider=MSOLAP;Data Source=powerbi://api.powerbi.com/v1.0/myorg/${fabWs};Initial Catalog=${fabDs};User ID=<user>;Password=<password>;"`
-    : `os.environ.get("FABRIC_CONN_STR", "Provider=MSOLAP;Data Source=powerbi://api.powerbi.com/v1.0/myorg/${fabWs};Initial Catalog=${fabDs};User ID=<user>;Password=<password>;")`;
+    if(authType==='user'){
+      const val=inclCreds
+        ? `"Provider=MSOLAP;Data Source=${connDataSource};Initial Catalog=${prefix==='aas'?aasDb:fabDs};User ID=${user};Password=<password>;"`
+        : `os.environ.get("${prefix.toUpperCase()}_CONN_STR","Provider=MSOLAP;Data Source=${connDataSource};Initial Catalog=${prefix==='aas'?aasDb:fabDs};User ID=${user};Password=<password>;")`;
+      return `${prefix.toUpperCase()}_CONN_STR = ${val}`;
+    }
+    if(authType==='mfa'){
+      return `
+def get_${prefix}_token():
+    app = msal.PublicClientApplication(
+        "7f67af8a-fedc-4b08-8b4e-aa968561d537",
+        authority="https://login.microsoftonline.com/${tenant}"
+    )
+    scopes = ["https://*.asazure.windows.net/.default"]
+    result = app.acquire_token_interactive(scopes=scopes, login_hint="${user}")
+    if "access_token" not in result:
+        raise Exception(f"MFA auth failed: {result.get('error_description')}")
+    return result["access_token"]
 
-  const ts = new Date().toISOString().slice(0,10);
-  const suites = {
-    t_rowcount:'Row Count', t_dax:'DAX Measures', t_schema:'Schema',
-    t_null:'NULL Counts', t_partition:'Year Partitions',
-    t_perf:'Performance', t_fresh:'Data Freshness', t_calccol:'Calc Columns'
-  };
-  const enabledSuites = Object.entries(suites)
-    .filter(([k]) => document.getElementById(k)?.checked)
-    .map(([,v]) => `# ${v}`).join(', ');
+${prefix.toUpperCase()}_CONN_STR = (
+    "Provider=MSOLAP;"
+    "Data Source=${connDataSource};"
+    "Initial Catalog=${prefix==='aas'?aasDb:fabDs};"
+    f"Password={get_${prefix}_token()};"
+    "Persist Security Info=True;Impersonation Level=Impersonate;"
+)`;
+    }
+    // Service Principal
+    return `
+def get_${prefix}_token():
+    app = msal.ConfidentialClientApplication(
+        "${user}",
+        authority="https://login.microsoftonline.com/${tenant}",
+        client_credential=os.environ.get("${prefix.toUpperCase()}_SP_SECRET","<client_secret>")
+    )
+    result = app.acquire_token_for_client(scopes=["https://*.asazure.windows.net/.default"])
+    if "access_token" not in result:
+        raise Exception(f"SP auth failed: {result.get('error_description')}")
+    return result["access_token"]
+
+${prefix.toUpperCase()}_CONN_STR = (
+    "Provider=MSOLAP;"
+    "Data Source=${connDataSource};"
+    "Initial Catalog=${prefix==='aas'?aasDb:fabDs};"
+    f"Password={get_${prefix}_token()};"
+    "Persist Security Info=True;"
+)`;
+  }
+
+  const needsMsal = state.auth.aas!=='user' || state.auth.fab!=='user';
+  const msalImport = needsMsal ? '\nimport msal' : '';
+
+  const aasDs=`asazure://${region}.asazure.windows.net/${aasServer}`;
+  const fabDs2=`powerbi://api.powerbi.com/v1.0/myorg/${fabWs}`;
 
   return `"""
-${modelName}_test_runner.py
+${mn}_test_runner.py
 Generated by PBI Migration Test Runner UI
-Model    : ${modelName}
-Prepared : ${preparedBy}
+Model    : ${mn}
+Prepared : ${prepared}
 Date     : ${ts}
-Suites   : ${enabledSuites}
+AAS Auth : ${state.auth.aas}
+Fab Auth : ${state.auth.fab}
 
 Requirements:
-    pip install pyodbc pandas tabulate colorama openpyxl
-
-Connection notes:
-    - Install MSOLAP driver: Microsoft OLE DB Driver for Analysis Services
-    - Replace <user> and <password> with real credentials
-    - Or set env vars: AAS_CONN_STR, FABRIC_CONN_STR
+    pip install pyodbc pandas tabulate colorama${needsMsal?' msal':''}
 """
 
-import pyodbc
-import pandas as pd
-import time
-import json
-import sys
-import os
+import pyodbc, pandas as pd, time, json, sys, os
 from datetime import datetime
 from tabulate import tabulate
-from colorama import Fore, Style, init
-
+from colorama import Fore, Style, init${msalImport}
 init(autoreset=True)
 
-# ── Configuration ────────────────────────────────────────────────────────────
-MODEL_NAME = "${modelName}"
+MODEL_NAME = "${mn}"
 
-AAS_CONN_STR    = ${aasCred}
-FABRIC_CONN_STR = ${fabCred}
+# ── Connections ──────────────────────────────────────────────────────────────
+${authBlock('aas', aasDs)}
 
-FACT_TABLES   = ${factList}
-DIM_TABLES    = ${dimList}
-ALL_TABLES    = FACT_TABLES + DIM_TABLES
-CALC_TABLES   = ${ctList}
-CALC_COLS     = ${ccList}   # format: "Table.Column"
+${authBlock('fab', fabDs2)}
 
-DAX_MEASURES  = ${measList}  # list of [expression, display_name]
+# ── Model Objects ────────────────────────────────────────────────────────────
+FACT_TABLES  = ${factList}
+DIM_TABLES   = ${dimList}
+ALL_TABLES   = FACT_TABLES + DIM_TABLES
+CALC_COLS    = ${ccList}
+DAX_MEASURES = ${measList}  # [[expression, display_name], ...]
 
-MEASURE_TOLERANCE_PCT = ${tolerance}
-PERF_THRESHOLD        = ${perfThresh}   # max allowed ratio Fabric/AAS
-PERF_RUNS             = ${perfRuns}     # benchmark averaging
-SAMPLE_SIZE           = ${sampleSize}   # rows for calc column spot-check
+MEASURE_TOLERANCE_PCT = ${tol}
+PERF_THRESHOLD        = ${perf}
+PERF_RUNS             = ${runs}
+SAMPLE_SIZE           = ${sample}
 
-# ── Results tracker ───────────────────────────────────────────────────────────
+# ── Results ──────────────────────────────────────────────────────────────────
 class Results:
-    def __init__(self):
-        self.rows = []
-        self.passed = self.failed = self.errors = 0
-
-    def add(self, test_id, name, status, aas_val="", fabric_val="", diff="", note=""):
-        self.rows.append({"ID":test_id,"Test":name,"Status":status,
-                          "AAS":aas_val,"Fabric":fabric_val,"Diff":diff,"Note":note})
-        if status == "PASS":   self.passed += 1
-        elif status == "FAIL": self.failed += 1
-        else:                  self.errors += 1
-
+    def __init__(self): self.rows=[]; self.passed=self.failed=self.errors=0
+    def add(self,tid,name,status,aas_val="",fab_val="",diff="",note=""):
+        self.rows.append({"ID":tid,"Test":name,"Status":status,"AAS":aas_val,"Fabric":fab_val,"Diff":diff,"Note":note})
+        if status=="PASS": self.passed+=1
+        elif status=="FAIL": self.failed+=1
+        else: self.errors+=1
     def print_summary(self):
-        total = self.passed + self.failed + self.errors
-        print("\\n" + "═"*80)
-        print(f"  {MODEL_NAME}  |  RESULTS: {self.passed}/{total} PASSED  |  {self.failed} FAILED  |  {self.errors} ERRORS")
+        total=self.passed+self.failed+self.errors
+        print("\\n"+"═"*80)
+        print(f"  {MODEL_NAME}  |  {self.passed}/{total} PASSED  |  {self.failed} FAILED  |  {self.errors} ERRORS")
         print("═"*80)
-        rows = []
+        rows=[]
         for r in self.rows:
-            c = Fore.GREEN if r["Status"]=="PASS" else (Fore.RED if r["Status"]=="FAIL" else Fore.YELLOW)
-            rows.append([r["ID"], r["Test"][:45], c+r["Status"]+Style.RESET_ALL,
-                         str(r["AAS"])[:18], str(r["Fabric"])[:18], str(r["Diff"])[:12], str(r["Note"])[:28]])
-        print(tabulate(rows, headers=["ID","Test","Status","AAS","Fabric","Diff","Note"],
-                       tablefmt="rounded_outline"))
-
+            c=Fore.GREEN if r["Status"]=="PASS" else(Fore.RED if r["Status"]=="FAIL" else Fore.YELLOW)
+            rows.append([r["ID"],r["Test"][:42],c+r["Status"]+Style.RESET_ALL,str(r["AAS"])[:16],str(r["Fabric"])[:16],str(r["Diff"])[:12],str(r["Note"])[:26]])
+        print(tabulate(rows,headers=["ID","Test","Status","AAS","Fabric","Diff","Note"],tablefmt="rounded_outline"))
     def save(self):
-        ts  = datetime.now().strftime("%Y%m%d_%H%M%S")
-        pre = MODEL_NAME + "_"
-        pd.DataFrame(self.rows).to_csv(f"{pre}{ts}_results.csv", index=False)
+        ts=datetime.now().strftime("%Y%m%d_%H%M%S"); pre=MODEL_NAME+"_"
+        pd.DataFrame(self.rows).to_csv(f"{pre}{ts}_results.csv",index=False)
         with open(f"{pre}{ts}_results.json","w") as f:
             json.dump({"model":MODEL_NAME,"run_time":datetime.now().isoformat(),
                        "summary":{"passed":self.passed,"failed":self.failed,"errors":self.errors},
-                       "tests":self.rows}, f, indent=2)
-        print(f"\\n  Results saved as {pre}{ts}_results.csv / .json")
+                       "tests":self.rows},f,indent=2)
+        print(f"\\n  Results saved → {pre}{ts}_results.csv / .json")
 
+def connect(cs,label):
+    try: conn=pyodbc.connect(cs,timeout=30); print(f"  {Fore.GREEN}✓{Style.RESET_ALL} {label}"); return conn
+    except Exception as e: print(f"  {Fore.RED}✗{Style.RESET_ALL} {label}: {e}"); return None
 
-def connect(cs, label):
+def query(conn,q):
+    c=conn.cursor(); c.execute(q)
+    return pd.DataFrame([list(r) for r in c.fetchall()],columns=[d[0] for d in c.description])
+
+def scalar(conn,q): df=query(conn,q); return df.iloc[0,0] if not df.empty else None
+
+def pct_diff(a,b):
     try:
-        conn = pyodbc.connect(cs, timeout=30)
-        print(f"  {Fore.GREEN}✓{Style.RESET_ALL} Connected: {label}")
-        return conn
-    except Exception as e:
-        print(f"  {Fore.RED}✗{Style.RESET_ALL} Failed: {label} → {e}")
-        return None
-
-def query(conn, q):
-    cur = conn.cursor(); cur.execute(q)
-    cols = [d[0] for d in cur.description]
-    return pd.DataFrame([list(r) for r in cur.fetchall()], columns=cols)
-
-def scalar(conn, q):
-    df = query(conn, q); return df.iloc[0,0] if not df.empty else None
-
-def pct_diff(a, b):
-    try:
-        a, b = float(a), float(b)
-        return 0.0 if a == 0 == b else (float("inf") if a == 0 else abs(a-b)/abs(a)*100)
+        a,b=float(a),float(b)
+        return 0.0 if a==b==0 else(float("inf") if a==0 else abs(a-b)/abs(a)*100)
     except: return None
 
-def compare(a, b, tol=None):
-    tol = tol if tol is not None else float(MEASURE_TOLERANCE_PCT)
-    d = pct_diff(a, b)
-    if d is None: return "ERROR", "n/a"
-    return ("PASS" if d <= tol else "FAIL"), f"{d:.4f}%"
+def compare(a,b,tol=None):
+    tol=float(MEASURE_TOLERANCE_PCT) if tol is None else tol
+    d=pct_diff(a,b)
+    if d is None: return "ERROR","n/a"
+    return("PASS" if d<=tol else "FAIL"),f"{d:.4f}%"
 
-def mark(status): return Fore.GREEN+"✓" if status=="PASS" else (Fore.RED+"✗" if status=="FAIL" else Fore.YELLOW+"!")
+def mark(s): return(Fore.GREEN+"✓")if s=="PASS"else(Fore.RED+"✗")if s=="FAIL"else(Fore.YELLOW+"!")
 
-
-# ── Test Suites ───────────────────────────────────────────────────────────────
-${document.getElementById('t_rowcount').checked ? `
-def test_row_counts(aas, fab, R):
+${document.getElementById('t_schema').checked?`
+def test_schema(aas,fab,R):
+    print(f"\\n{'─'*60}\\n  SCHEMA VALIDATION\\n{'─'*60}")
+    for label,q in {
+        "Tables":"SELECT [Name] FROM $SYSTEM.TMSCHEMA_TABLES ORDER BY [Name]",
+        "Measures":"SELECT [Name] FROM $SYSTEM.TMSCHEMA_MEASURES ORDER BY [Name]",
+        "Relationships":"SELECT [FromTableID],[ToTableID] FROM $SYSTEM.TMSCHEMA_RELATIONSHIPS",
+        "Hierarchies":"SELECT [Name] FROM $SYSTEM.TMSCHEMA_HIERARCHIES ORDER BY [Name]",
+    }.items():
+        try:
+            a=set(query(aas,q).iloc[:,0].astype(str)); b=set(query(fab,q).iloc[:,0].astype(str))
+            miss=a-b; extra=b-a; s="PASS" if not miss and not extra else "FAIL"
+            note=(f"Missing:{list(miss)[:3]} Extra:{list(extra)[:3]}" if s=="FAIL" else f"{len(a)} matched")
+            R.add(f"SCH-{label[:8]}",f"Schema: {label}",s,len(a),len(b),note=note)
+            print(f"  {mark(s)}{Style.RESET_ALL}  {label:<20} {note}")
+        except Exception as e: R.add(f"SCH-{label[:8]}",f"Schema: {label}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_rowcount').checked?`
+def test_row_counts(aas,fab,R):
     print(f"\\n{'─'*60}\\n  ROW COUNT VALIDATION\\n{'─'*60}")
     for t in ALL_TABLES:
-        q = f"SELECT COUNT(*) FROM {t}"
         try:
-            a, b = scalar(aas, q), scalar(fab, q)
-            s, d = compare(a, b, 0)
-            R.add(f"RC-{t[:12]}", f"Row count: {t}", s, a, b, d)
+            a,b=scalar(aas,f"SELECT COUNT(*) FROM {t}"),scalar(fab,f"SELECT COUNT(*) FROM {t}")
+            s,d=compare(a,b,0); R.add(f"RC-{t[:12]}",f"Row count: {t}",s,a,b,d)
             print(f"  {mark(s)}{Style.RESET_ALL}  {t:<28} AAS={a}  Fabric={b}  {d}")
-        except Exception as e:
-            R.add(f"RC-{t[:12]}", f"Row count: {t}", "ERROR", note=str(e))
-            print(f"  {Fore.YELLOW}!{Style.RESET_ALL}  {t}: {e}")
-` : '# Row count tests disabled'}
-
-${document.getElementById('t_dax').checked ? `
-def test_dax_measures(aas, fab, R):
-    print(f"\\n{'─'*60}\\n  DAX MEASURE VALIDATION\\n{'─'*60}")
-    for expr, name in DAX_MEASURES:
-        q = f'EVALUATE ROW("V", {expr})'
-        try:
-            t0 = time.time()
-            a, b = scalar(aas, q), scalar(fab, q)
-            s, d = compare(a, b)
-            R.add(f"DAX-{name[:12]}", f"Measure: {name}", s,
-                  round(float(a or 0),4), round(float(b or 0),4), d, f"{time.time()-t0:.2f}s")
-            print(f"  {mark(s)}{Style.RESET_ALL}  {name:<28} AAS={a}  Fabric={b}  diff={d}")
-        except Exception as e:
-            R.add(f"DAX-{name[:12]}", f"Measure: {name}", "ERROR", note=str(e))
-            print(f"  {Fore.YELLOW}!{Style.RESET_ALL}  {name}: {e}")
-` : '# DAX measure tests disabled'}
-
-${document.getElementById('t_schema').checked ? `
-def test_schema(aas, fab, R):
-    print(f"\\n{'─'*60}\\n  SCHEMA VALIDATION\\n{'─'*60}")
-    checks = {
-        "Tables":        "SELECT [Name] FROM $SYSTEM.TMSCHEMA_TABLES ORDER BY [Name]",
-        "Measures":      "SELECT [Name] FROM $SYSTEM.TMSCHEMA_MEASURES ORDER BY [Name]",
-        "Relationships": "SELECT [FromTableID],[ToTableID] FROM $SYSTEM.TMSCHEMA_RELATIONSHIPS",
-        "Hierarchies":   "SELECT [Name] FROM $SYSTEM.TMSCHEMA_HIERARCHIES ORDER BY [Name]",
-    }
-    for label, q in checks.items():
-        try:
-            a_set = set(query(aas, q).iloc[:,0].astype(str))
-            b_set = set(query(fab, q).iloc[:,0].astype(str))
-            miss  = a_set - b_set; extra = b_set - a_set
-            s     = "PASS" if not miss and not extra else "FAIL"
-            note  = (f"Missing:{list(miss)[:3]} Extra:{list(extra)[:3]}" if s=="FAIL"
-                     else f"{len(a_set)} items matched")
-            R.add(f"SCH-{label[:10]}", f"Schema: {label}", s, len(a_set), len(b_set), note=note)
-            print(f"  {mark(s)}{Style.RESET_ALL}  {label:<22} {note}")
-        except Exception as e:
-            R.add(f"SCH-{label[:10]}", f"Schema: {label}", "ERROR", note=str(e))
-` : '# Schema tests disabled'}
-
-${document.getElementById('t_null').checked ? `
-def test_null_counts(aas, fab, R):
+        except Exception as e: R.add(f"RC-{t[:12]}",f"Row count: {t}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_null').checked?`
+def test_null_counts(aas,fab,R):
     print(f"\\n{'─'*60}\\n  NULL KEY COUNTS\\n{'─'*60}")
     for table in FACT_TABLES:
-        q_cols = f"SELECT [Name] FROM $SYSTEM.TMSCHEMA_COLUMNS WHERE [TableID] IN (SELECT [ID] FROM $SYSTEM.TMSCHEMA_TABLES WHERE [Name]='{table}') AND [Name] LIKE '%Key'"
         try:
-            cols = query(aas, q_cols)["Name"].tolist()
+            cols=query(aas,f"SELECT [Name] FROM $SYSTEM.TMSCHEMA_COLUMNS WHERE [Name] LIKE '%Key' AND [TableID] IN (SELECT [ID] FROM $SYSTEM.TMSCHEMA_TABLES WHERE [Name]='{table}')")["Name"].tolist()
             for col in cols[:5]:
-                q = f"SELECT COUNT(*) FROM {table} WHERE {col} IS NULL"
-                a, b = scalar(aas, q), scalar(fab, q)
-                s, d = compare(a, b, 0)
-                R.add(f"NULL-{col[:10]}", f"NULL: {table}.{col}", s, a, b, d)
+                q=f"SELECT COUNT(*) FROM {table} WHERE {col} IS NULL"
+                a,b=scalar(aas,q),scalar(fab,q); s,d=compare(a,b,0)
+                R.add(f"NULL-{col[:10]}",f"NULL: {table}.{col}",s,a,b,d)
                 print(f"  {mark(s)}{Style.RESET_ALL}  {table}.{col:<22} AAS={a}  Fabric={b}")
-        except Exception as e:
-            R.add(f"NULL-{table[:10]}", f"NULL count: {table}", "ERROR", note=str(e))
-` : '# NULL count tests disabled'}
-
-${document.getElementById('t_partition').checked ? `
-def test_partitions(aas, fab, R):
+        except Exception as e: R.add(f"NULL-{table[:10]}",f"NULL: {table}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_dax').checked?`
+def test_dax_measures(aas,fab,R):
+    print(f"\\n{'─'*60}\\n  DAX MEASURE VALIDATION\\n{'─'*60}")
+    for expr,name in DAX_MEASURES:
+        try:
+            t0=time.time()
+            a,b=scalar(aas,f'EVALUATE ROW("V",{expr})'),scalar(fab,f'EVALUATE ROW("V",{expr})')
+            s,d=compare(a,b)
+            R.add(f"DAX-{name[:12]}",f"Measure: {name}",s,round(float(a or 0),4),round(float(b or 0),4),d,f"{time.time()-t0:.2f}s")
+            print(f"  {mark(s)}{Style.RESET_ALL}  {name:<28} AAS={a}  Fabric={b}  diff={d}")
+        except Exception as e: R.add(f"DAX-{name[:12]}",f"Measure: {name}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_partition').checked?`
+def test_partitions(aas,fab,R):
     print(f"\\n{'─'*60}\\n  YEAR PARTITION DISTRIBUTION\\n{'─'*60}")
     if not FACT_TABLES: return
-    t = FACT_TABLES[0]
-    q = f"SELECT d.CalendarYear, COUNT(*) AS Rows FROM {t} f JOIN DimDate d ON f.DateKey=d.DateKey GROUP BY d.CalendarYear ORDER BY d.CalendarYear"
+    t=FACT_TABLES[0]
     try:
-        af = query(aas, q).set_index("CalendarYear")
-        bf = query(fab, q).set_index("CalendarYear")
-        merged = af.join(bf, lsuffix="_AAS", rsuffix="_FAB", how="outer").fillna(0)
-        for yr, row in merged.iterrows():
-            a, b = int(row.iloc[0]), int(row.iloc[1])
-            s = "PASS" if a == b else "FAIL"
-            d = "0%" if a==b else f"{abs(a-b)/max(a,1)*100:.2f}%"
-            R.add(f"PART-{yr}", f"Partition: {yr}", s, a, b, d)
+        q=f"SELECT d.CalendarYear,COUNT(*) AS Rows FROM {t} f JOIN DimDate d ON f.DateKey=d.DateKey GROUP BY d.CalendarYear ORDER BY d.CalendarYear"
+        af=query(aas,q).set_index("CalendarYear"); bf=query(fab,q).set_index("CalendarYear")
+        for yr,row in af.join(bf,lsuffix="_A",rsuffix="_B",how="outer").fillna(0).iterrows():
+            a,b=int(row.iloc[0]),int(row.iloc[1]); s="PASS" if a==b else "FAIL"
+            d="0%" if a==b else f"{abs(a-b)/max(a,1)*100:.2f}%"
+            R.add(f"PART-{yr}",f"Partition: {yr}",s,a,b,d)
             print(f"  {mark(s)}{Style.RESET_ALL}  Year {yr}  AAS={a}  Fabric={b}  {d}")
-    except Exception as e:
-        R.add("PART", "Year partition check", "ERROR", note=str(e))
-` : '# Partition tests disabled'}
-
-${document.getElementById('t_perf').checked ? `
-def test_performance(aas, fab, R):
-    print(f"\\n{'─'*60}\\n  PERFORMANCE BENCHMARK ({PERF_RUNS} runs avg)\\n{'─'*60}")
-    for expr, name in DAX_MEASURES[:5]:
-        q = f'EVALUATE ROW("V", {expr})'
+    except Exception as e: R.add("PART","Year partitions","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_perf').checked?`
+def test_performance(aas,fab,R):
+    print(f"\\n{'─'*60}\\n  PERFORMANCE ({PERF_RUNS}-run avg)\\n{'─'*60}")
+    for expr,name in DAX_MEASURES[:5]:
         try:
-            at = []; bt = []
+            at=[]; bt=[]; q=f'EVALUATE ROW("V",{expr})'
             for _ in range(PERF_RUNS):
                 t0=time.perf_counter(); scalar(aas,q); at.append(time.perf_counter()-t0)
                 t0=time.perf_counter(); scalar(fab,q); bt.append(time.perf_counter()-t0)
-            aa=sum(at)/PERF_RUNS; ba=sum(bt)/PERF_RUNS
-            ratio=ba/aa if aa>0 else 0
+            aa=sum(at)/PERF_RUNS; ba=sum(bt)/PERF_RUNS; ratio=ba/aa if aa>0 else 0
             s="PASS" if ratio<=PERF_THRESHOLD else "FAIL"
-            note=f"ratio={ratio:.2f}x (threshold {PERF_THRESHOLD}x)"
-            R.add(f"PER-{name[:10]}", f"Perf: {name}", s, f"{aa:.3f}s", f"{ba:.3f}s", note=note)
-            print(f"  {mark(s)}{Style.RESET_ALL}  {name:<28} AAS={aa:.3f}s  Fabric={ba:.3f}s  {note}")
-        except Exception as e:
-            R.add(f"PER-{name[:10]}", f"Perf: {name}", "ERROR", note=str(e))
-` : '# Performance tests disabled'}
-
-${document.getElementById('t_fresh').checked ? `
-def test_freshness(aas, fab, R):
+            R.add(f"PER-{name[:10]}",f"Perf: {name}",s,f"{aa:.3f}s",f"{ba:.3f}s",note=f"ratio={ratio:.2f}x")
+            print(f"  {mark(s)}{Style.RESET_ALL}  {name:<28} AAS={aa:.3f}s  Fabric={ba:.3f}s  ratio={ratio:.2f}x")
+        except Exception as e: R.add(f"PER-{name[:10]}",f"Perf: {name}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_fresh').checked?`
+def test_freshness(aas,fab,R):
     print(f"\\n{'─'*60}\\n  DATA FRESHNESS\\n{'─'*60}")
     for t in FACT_TABLES[:2]:
-        q = f"SELECT MAX(LoadDate) FROM {t}"
         try:
-            a, b = str(scalar(aas,q)), str(scalar(fab,q))
-            s = "PASS" if a==b else "FAIL"
-            R.add(f"REF-{t[:10]}", f"MaxLoadDate: {t}", s, a, b)
+            a,b=str(scalar(aas,f"SELECT MAX(LoadDate) FROM {t}")),str(scalar(fab,f"SELECT MAX(LoadDate) FROM {t}"))
+            s="PASS" if a==b else "FAIL"
+            R.add(f"REF-{t[:10]}",f"MaxLoadDate: {t}",s,a,b)
             print(f"  {mark(s)}{Style.RESET_ALL}  {t:<28} AAS={a}  Fabric={b}")
-        except Exception as e:
-            R.add(f"REF-{t[:10]}", f"MaxLoadDate: {t}", "ERROR", note=str(e))
-` : '# Freshness tests disabled'}
-
-${document.getElementById('t_calccol').checked && state.tags.calcCol.length ? `
-def test_calc_columns(aas, fab, R):
+        except Exception as e: R.add(f"REF-{t[:10]}",f"MaxLoadDate: {t}","ERROR",note=str(e))
+`:''}
+${document.getElementById('t_calccol').checked && state.tags.calcCol.length?`
+def test_calc_columns(aas,fab,R):
     print(f"\\n{'─'*60}\\n  CALCULATED COLUMN SPOT-CHECK ({SAMPLE_SIZE} rows)\\n{'─'*60}")
     for tc in CALC_COLS:
-        parts = tc.split('.')
-        if len(parts) < 2: continue
-        table, col = parts[0], parts[1]
-        q = f"SELECT TOP {SAMPLE_SIZE} {col} FROM {table} ORDER BY NEWID()"
+        parts=tc.split('.'); 
+        if len(parts)<2: continue
+        table,col=parts[0],parts[1]
         try:
-            a_vals = query(aas, q).iloc[:,0].astype(str).sort_values().reset_index(drop=True)
-            b_vals = query(fab, q).iloc[:,0].astype(str).sort_values().reset_index(drop=True)
-            mismatches = (a_vals != b_vals).sum()
-            s = "PASS" if mismatches == 0 else "FAIL"
-            R.add(f"CC-{col[:10]}", f"CalcCol: {tc}", s, note=f"{mismatches}/{SAMPLE_SIZE} mismatches")
-            print(f"  {mark(s)}{Style.RESET_ALL}  {tc:<32} mismatches={mismatches}/{SAMPLE_SIZE}")
-        except Exception as e:
-            R.add(f"CC-{col[:10]}", f"CalcCol: {tc}", "ERROR", note=str(e))
-` : '# Calculated column tests disabled'}
+            q=f"SELECT TOP {SAMPLE_SIZE} {col} FROM {table} ORDER BY NEWID()"
+            av=query(aas,q).iloc[:,0].astype(str).sort_values().reset_index(drop=True)
+            bv=query(fab,q).iloc[:,0].astype(str).sort_values().reset_index(drop=True)
+            miss=(av!=bv).sum(); s="PASS" if miss==0 else "FAIL"
+            R.add(f"CC-{col[:10]}",f"CalcCol: {tc}",s,note=f"{miss}/{SAMPLE_SIZE} mismatches")
+            print(f"  {mark(s)}{Style.RESET_ALL}  {tc:<32} mismatches={miss}/{SAMPLE_SIZE}")
+        except Exception as e: R.add(f"CC-{col[:10]}",f"CalcCol: {tc}","ERROR",note=str(e))
+`:''}
 
-
-# ── Main ──────────────────────────────────────────────────────────────────────
 def main():
-    print("\\n" + "═"*80)
+    print("\\n"+"═"*80)
     print(f"  PBI Migration Test Runner  |  Model: {MODEL_NAME}")
-    print(f"  Run: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("═"*80)
-
-    aas = connect(AAS_CONN_STR, "AAS (Legacy)")
-    fab = connect(FABRIC_CONN_STR, "Fabric (New)")
-    if not aas or not fab:
-        print(f"\\n{Fore.RED}  Cannot proceed – check connections.{Style.RESET_ALL}")
-        sys.exit(1)
-
-    R = Results()
-
-    ${document.getElementById('t_schema').checked    ? 'test_schema(aas, fab, R)'    : ''}
-    ${document.getElementById('t_rowcount').checked  ? 'test_row_counts(aas, fab, R)' : ''}
-    ${document.getElementById('t_null').checked      ? 'test_null_counts(aas, fab, R)': ''}
-    ${document.getElementById('t_partition').checked ? 'test_partitions(aas, fab, R)' : ''}
-    ${document.getElementById('t_dax').checked       ? 'test_dax_measures(aas, fab, R)':''}
-    ${document.getElementById('t_perf').checked      ? 'test_performance(aas, fab, R)' : ''}
-    ${document.getElementById('t_fresh').checked     ? 'test_freshness(aas, fab, R)'   : ''}
-    ${document.getElementById('t_calccol').checked && state.tags.calcCol.length ? 'test_calc_columns(aas, fab, R)' : ''}
-
-    R.print_summary()
-    R.save()
+    print(f"  {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print("═"*80+"\\n")
+    aas=connect(AAS_CONN_STR,"AAS (Legacy)")
+    fab=connect(FABRIC_CONN_STR,"Fabric (New)")
+    if not aas or not fab: print(f"\\n{Fore.RED}  Connection failed — check credentials.{Style.RESET_ALL}"); sys.exit(1)
+    R=Results()
+    ${document.getElementById('t_schema').checked?'test_schema(aas,fab,R)':''}
+    ${document.getElementById('t_rowcount').checked?'test_row_counts(aas,fab,R)':''}
+    ${document.getElementById('t_null').checked?'test_null_counts(aas,fab,R)':''}
+    ${document.getElementById('t_partition').checked?'test_partitions(aas,fab,R)':''}
+    ${document.getElementById('t_dax').checked?'test_dax_measures(aas,fab,R)':''}
+    ${document.getElementById('t_perf').checked?'test_performance(aas,fab,R)':''}
+    ${document.getElementById('t_fresh').checked?'test_freshness(aas,fab,R)':''}
+    ${document.getElementById('t_calccol').checked && state.tags.calcCol.length?'test_calc_columns(aas,fab,R)':''}
+    R.print_summary(); R.save()
     aas.close(); fab.close()
-    sys.exit(0 if R.failed == 0 and R.errors == 0 else 1)
+    sys.exit(0 if R.failed==0 and R.errors==0 else 1)
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
 `;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// CI YML GENERATOR
-// ═══════════════════════════════════════════════════════════════════════════
-function generateCIYml(prefix) {
-  const modelName = v('modelName') || 'PBIModel';
+// ═══════════════════════════════════════════════════════════
+// CI YML
+// ═══════════════════════════════════════════════════════════
+function generateCIYml(prefix){
+  const mn=v('modelName')||'PBIModel';
+  const needsMsal=state.auth.aas!=='user'||state.auth.fab!=='user';
   return `# ${prefix}_ci_workflow.yml
-# Drop this file into .github/workflows/ in your repository
-# Set AAS_CONN_STR and FABRIC_CONN_STR as GitHub Actions Secrets
+# Place in .github/workflows/
+# Set secrets: AAS_CONN_STR, FABRIC_CONN_STR${needsMsal?', AAS_SP_SECRET, FAB_SP_SECRET':''}
 
-name: PBI Migration Tests – ${modelName}
-
+name: PBI Migration Tests – ${mn}
 on:
-  schedule:
-    - cron: '0 6 * * 1-5'   # weekdays 6am UTC
-  workflow_dispatch:          # manual trigger
-  push:
-    branches: [main]
-    paths:
-      - '${prefix}_test_runner.py'
+  schedule: [{cron: '0 6 * * 1-5'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: ['${prefix}_test_runner.py']}
 
 jobs:
-  pbi-migration-test:
+  pbi-test:
     runs-on: ubuntu-latest
     env:
       AAS_CONN_STR:    \${{ secrets.AAS_CONN_STR }}
       FABRIC_CONN_STR: \${{ secrets.FABRIC_CONN_STR }}
-
+      ${needsMsal?'AAS_SP_SECRET:  ${{ secrets.AAS_SP_SECRET }}\n      FAB_SP_SECRET:  ${{ secrets.FAB_SP_SECRET }}':''}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install pyodbc pandas tabulate colorama openpyxl
-
-      - name: Install MSOLAP Driver
-        run: |
-          curl -s https://packages.microsoft.com/keys/microsoft.asc | sudo apt-key add -
-          curl -s https://packages.microsoft.com/config/ubuntu/22.04/prod.list | sudo tee /etc/apt/sources.list.d/msprod.list
-          sudo apt-get update -q
-          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18
-
-      - name: Run PBI Migration Tests
-        run: python ${prefix}_test_runner.py
-
-      - name: Upload results artefact
-        if: always()
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install pyodbc pandas tabulate colorama${needsMsal?' msal':''}
+      - run: python ${prefix}_test_runner.py
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${modelName}-test-results-\${{ github.run_id }}
-          path: |
-            ${modelName}_*_results.csv
-            ${modelName}_*_results.json
+          name: ${mn}-results-\${{ github.run_id }}
+          path: '${mn}_*_results.*'
           retention-days: 30
-
-      - name: Comment results on PR
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const files = fs.readdirSync('.').filter(f => f.endsWith('_results.json'));
-            if (files.length) {
-              const data = JSON.parse(fs.readFileSync(files[0],'utf8'));
-              const s = data.summary;
-              github.rest.issues.createComment({
-                issue_number: context.issue.number,
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                body: \`## 🧪 PBI Migration Test Results – ${modelName}\\n\\n| ✅ Passed | ❌ Failed | ⚠ Errors |\\n|---|---|---|\\n| \${s.passed} | \${s.failed} | \${s.errors} |\`
-              });
-            }
 `;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 5 – RESULTS PREVIEW
-// ═══════════════════════════════════════════════════════════════════════════
-function buildResultsPreview() {
-  const facts    = state.tags.fact.length   || 2;
-  const dims     = state.tags.dim.length    || 3;
-  const measures = state.tags.measure.length || 5;
-  const calcCols = state.tags.calcCol.length || 0;
-
-  const rows = [];
-
-  const addRows = (cond, items) => { if (cond) items.forEach(r => rows.push(r)); };
-
-  addRows(document.getElementById('t_schema').checked, [
-    ['SCH-Tables','Table list comparison','Schema','Auto','Critical','auto'],
-    ['SCH-Measures','Measure definitions','Schema','Auto','Critical','auto'],
-    ['SCH-Relationships','Relationship definitions','Schema','Auto','Critical','auto'],
+// ═══════════════════════════════════════════════════════════
+// STEP 5 RESULTS PREVIEW
+// ═══════════════════════════════════════════════════════════
+function buildResultsPreview(){
+  const rows=[];
+  const add=(cond,items)=>{if(cond)items.forEach(r=>rows.push(r));};
+  add(document.getElementById('t_schema').checked,[
+    ['SCH-Tables','Table list comparison','Schema','auto','Critical'],
+    ['SCH-Measures','Measure definitions','Schema','auto','Critical'],
+    ['SCH-Relationships','Relationship definitions','Schema','auto','High'],
   ]);
+  state.tags.fact.forEach((t,i)=>add(document.getElementById('t_rowcount').checked,[[`RC-F${i+1}`,`Row count: ${t}`,'Row Count','auto','Critical']]));
+  state.tags.dim.forEach((t,i)=>add(document.getElementById('t_rowcount').checked,[[`RC-D${i+1}`,`Row count: ${t}`,'Row Count','auto','Critical']]));
+  add(document.getElementById('t_null').checked,[['NULL-01','NULL key counts: Fact tables','NULL Keys','auto','High']]);
+  state.tags.measure.forEach((m,i)=>add(document.getElementById('t_dax').checked,[[`DAX-M${i+1}`,`Measure: ${m.replace(/[\[\]]/g,'')}`,'DAX Measures','auto','Critical']]));
+  add(document.getElementById('t_partition').checked,[['PART-2022','Partition: Year 2022','Partitions','auto','High'],['PART-2023','Partition: Year 2023','Partitions','auto','High'],['PART-2024','Partition: Year 2024','Partitions','auto','High']]);
+  if(state.tags.measure.length) add(document.getElementById('t_perf').checked,[[`PER-01`,`Perf: ${state.tags.measure[0].replace(/[\[\]]/g,'')}`,'Performance','auto','High']]);
+  add(document.getElementById('t_fresh').checked,[['REF-01','Data freshness: MAX LoadDate','Freshness','auto','Medium']]);
+  state.tags.calcCol.forEach((c,i)=>add(document.getElementById('t_calccol').checked,[[`CC-0${i+1}`,`CalcCol: ${c}`,'Calc Cols','auto','High']]));
+  rows.push(['VIS-01','Visual regression: screenshot diff','Visual','manual','Critical'],['FLT-01','Filter & slicer behaviour','Filters','manual','High'],['SEC-01','RLS role data filtering','Security','manual','Critical']);
 
-  for (let i=0;i<facts;i++)
-    addRows(document.getElementById('t_rowcount').checked, [
-      [`RC-F${i+1}`, `Row count: ${state.tags.fact[i]||'FactTable'+(i+1)}`, 'Row Count','Auto','Critical','auto'],
-    ]);
-  for (let i=0;i<dims;i++)
-    addRows(document.getElementById('t_rowcount').checked, [
-      [`RC-D${i+1}`, `Row count: ${state.tags.dim[i]||'DimTable'+(i+1)}`, 'Row Count','Auto','Critical','auto'],
-    ]);
+  const auto=rows.filter(r=>r[3]==='auto').length;
+  const manual=rows.filter(r=>r[3]==='manual').length;
+  document.getElementById('rs-total').textContent=rows.length;
+  document.getElementById('rs-pass').textContent=auto;
+  document.getElementById('rs-fail').textContent=manual;
+  document.getElementById('rs-error').textContent=Object.values(state.tags).flat().length;
 
-  addRows(document.getElementById('t_null').checked, [
-    ['NULL-01','NULL key count: FactSales.CustomerKey','NULL Keys','Auto','High','auto'],
-    ['NULL-02','NULL key count: FactSales.DateKey','NULL Keys','Auto','High','auto'],
-  ]);
-
-  for (let i=0;i<measures;i++)
-    addRows(document.getElementById('t_dax').checked, [
-      [`DAX-M${i+1}`, `Measure: ${(state.tags.measure[i]||'[Measure '+(i+1)+']').replace(/[\[\]]/g,'')}`, 'DAX Measures','Auto','Critical','auto'],
-    ]);
-
-  addRows(document.getElementById('t_partition').checked, [
-    ['PART-2022','Partition: Year 2022','Partitions','Auto','High','auto'],
-    ['PART-2023','Partition: Year 2023','Partitions','Auto','High','auto'],
-    ['PART-2024','Partition: Year 2024','Partitions','Auto','High','auto'],
-  ]);
-
-  addRows(document.getElementById('t_perf').checked, [
-    ['PER-01','Performance: ' + ((state.tags.measure[0]||'[Total Sales]').replace(/[\[\]]/g,'')),'Performance','Auto','High','auto'],
-    ['PER-02','Performance: ' + ((state.tags.measure[1]||'[Gross Margin]').replace(/[\[\]]/g,'')),'Performance','Auto','High','auto'],
-  ]);
-
-  addRows(document.getElementById('t_fresh').checked, [
-    ['REF-01','Data freshness: MAX LoadDate','Freshness','Auto','Medium','auto'],
-  ]);
-
-  addRows(document.getElementById('t_calccol').checked, state.tags.calcCol.map((c,i) => (
-    [`CC-0${i+1}`, `CalcCol: ${c}`, 'Calc Columns','Auto','High','auto']
-  )));
-
-  // manual tests always in scope
-  rows.push(
-    ['VIS-01','Visual regression: screenshot diff','Visual','Manual','Critical','manual'],
-    ['VIS-02','Filter & slicer: cross-filter behaviour','Filters','Manual','High','manual'],
-    ['SEC-01','RLS role data filtering','Security','Manual','Critical','manual'],
-  );
-
-  const auto   = rows.filter(r=>r[5]==='auto').length;
-  const manual = rows.filter(r=>r[5]==='manual').length;
-  const total  = rows.length;
-
-  document.getElementById('rs-total').textContent = total;
-  document.getElementById('rs-pass').textContent  = auto;
-  document.getElementById('rs-fail').textContent  = '—';
-  document.getElementById('rs-error').textContent = manual;
-
-  const tbody = document.getElementById('results-tbody');
-  tbody.innerHTML = rows.map(r => {
-    const badgeCls = r[5]==='auto' ? 'badge-pass' : 'badge-skip';
-    const badgeTxt = r[5]==='auto' ? '⚙ Automated' : '👁 Manual';
-    const priCls   = r[4]==='Critical' ? 'badge-fail' : (r[4]==='High' ? 'badge-error' : 'badge-skip');
-    return `<tr>
-      <td>${r[0]}</td>
-      <td>${r[1]}</td>
-      <td>${r[2]}</td>
-      <td><span class="badge ${badgeCls}">${badgeTxt}</span></td>
-      <td><span class="badge ${priCls}">${r[4]}</span></td>
-      <td><span class="badge badge-skip">Pending run</span></td>
-    </tr>`;
+  document.getElementById('results-tbody').innerHTML=rows.map(r=>{
+    const bc=r[3]==='auto'?'badge-pass':'badge-skip';
+    const bt=r[3]==='auto'?'⚙ Automated':'👁 Manual';
+    const pc=r[4]==='Critical'?'badge-fail':r[4]==='High'?'badge-error':'badge-skip';
+    return`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge ${bc}">${bt}</span></td><td><span class="badge ${pc}">${r[4]}</span></td><td><span class="badge badge-skip">Pending</span></td></tr>`;
   }).join('');
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
 // UTILITIES
-// ═══════════════════════════════════════════════════════════════════════════
-function downloadBlob(content, filename, mime) {
-  const blob = new Blob([content], {type: mime});
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+// ═══════════════════════════════════════════════════════════
+function downloadBlob(content,filename,mime){
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([content],{type:mime})),download:filename});
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
-
-// Drag-over visual feedback
-document.querySelectorAll('.upload-zone').forEach(z => {
-  z.addEventListener('dragover',  e => { e.preventDefault(); z.classList.add('drag-over'); });
-  z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
-  z.addEventListener('drop',      e => z.classList.remove('drag-over'));
+document.querySelectorAll('.upload-zone').forEach(z=>{
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('drag-over');});
+  z.addEventListener('dragleave',()=>z.classList.remove('drag-over'));
+  z.addEventListener('drop',()=>z.classList.remove('drag-over'));
 });
-
-// init previews
-updatePreviews();
 </script>
 </body>
 </html>
-`;
