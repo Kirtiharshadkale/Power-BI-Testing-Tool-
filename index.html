@@ -519,16 +519,16 @@ tr:hover td{background:var(--surface2);}
      STEP 3 — TEST OPTIONS
 ════════════════════════════════════════════════════ -->
 <div class="panel" id="panel-3">
-  <div class="section-title">Test Suites</div>
+  <div class="section-title">Select Test Suites</div>
   <div class="card">
-    <div class="toggle-row"><label>✅ TC-01 · Row Count Validation</label><label class="toggle"><input type="checkbox" id="t_rowcount" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-02 · DAX Measure Validation</label><label class="toggle"><input type="checkbox" id="t_dax" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-03 · Schema Validation</label><label class="toggle"><input type="checkbox" id="t_schema" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-04 · NULL / Blank Key Counts</label><label class="toggle"><input type="checkbox" id="t_null" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-05 · Year Partition Distribution</label><label class="toggle"><input type="checkbox" id="t_partition" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-06 · Performance Benchmark</label><label class="toggle"><input type="checkbox" id="t_perf" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-07 · Data Freshness</label><label class="toggle"><input type="checkbox" id="t_fresh" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>✅ TC-08 · Calculated Column Spot-Check</label><label class="toggle"><input type="checkbox" id="t_calccol" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-01 · Row Count Validation</label><label class="toggle"><input type="checkbox" id="t_rowcount" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-02 · DAX Measure Validation</label><label class="toggle"><input type="checkbox" id="t_dax" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-03 · Schema Validation</label><label class="toggle"><input type="checkbox" id="t_schema" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-04 · NULL / Blank Key Counts</label><label class="toggle"><input type="checkbox" id="t_null" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-05 · Year Partition Distribution</label><label class="toggle"><input type="checkbox" id="t_partition" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-06 · Performance Benchmark</label><label class="toggle"><input type="checkbox" id="t_perf" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-07 · Data Freshness</label><label class="toggle"><input type="checkbox" id="t_fresh" checked/><span class="toggle-slider"></span></label></div>
+    <div class="toggle-row"><label>TC-08 · Calculated Column Spot-Check</label><label class="toggle"><input type="checkbox" id="t_calccol" checked/><span class="toggle-slider"></span></label></div>
   </div>
 
   <div class="section-title">Thresholds</div>
@@ -541,55 +541,96 @@ tr:hover td{background:var(--surface2);}
     </div>
   </div>
 
-  <div class="section-title">Output Options</div>
-  <div class="card">
-    <div class="toggle-row"><label>Generate test case document (.xlsx)</label><label class="toggle"><input type="checkbox" id="out_xlsx" checked/><span class="toggle-slider"></span></label></div>
-    <div class="toggle-row"><label>Include credentials in generated script</label><label class="toggle"><input type="checkbox" id="out_creds" checked/><span class="toggle-slider"></span></label></div>
-  </div>
-
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
-    <button class="btn btn-primary" onclick="goStep(4)">Next: Generate →</button>
+    <button class="btn btn-primary" onclick="goStep(4)">Next: Run Tests →</button>
   </div>
 </div>
 
 <!-- ════════════════════════════════════════════════════
-     STEP 4 — GENERATE
+     STEP 4 — RUN TESTS
 ════════════════════════════════════════════════════ -->
 <div class="panel" id="panel-4">
+
+  <!-- Config summary -->
   <div class="section-title">Summary</div>
   <div class="card" id="summary-card"></div>
-  <div class="section-title">Generate</div>
+
+  <!-- Run button + progress -->
+  <div class="section-title">Run Tests</div>
   <div class="card">
-    <div class="progress-bar-wrap" id="gen-prog-wrap" style="display:none"><div class="progress-bar" id="gen-prog"></div></div>
-    <div class="log-box" id="gen-log" style="display:none;margin-bottom:16px;"></div>
-    <div id="gen-downloads" style="display:none;margin-bottom:16px;"></div>
-    <button class="generate-btn" id="gen-btn" onclick="runGenerate()">⚡ Generate Test Artefacts</button>
+    <div class="info-box" id="run-info">
+      <span class="ic">ℹ</span>
+      <span>Tests will run against both AAS and Fabric simultaneously using the credentials from Step 1. Results will appear below when complete.</span>
+    </div>
+    <div class="progress-bar-wrap" id="run-prog-wrap" style="display:none">
+      <div class="progress-bar" id="run-prog"></div>
+    </div>
+    <div class="log-box" id="run-log" style="display:none;margin-bottom:16px;"></div>
+    <button class="generate-btn" id="run-btn" onclick="runTests()">
+      ▶ Run Tests Now
+    </button>
   </div>
+
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(3)">← Back</button>
-    <button class="btn btn-primary" id="go-results-btn" onclick="goStep(5)" disabled>View Results Preview →</button>
+    <button class="btn btn-primary" id="go-results-btn" onclick="goStep(5)" disabled>View Results →</button>
   </div>
 </div>
 
 <!-- ════════════════════════════════════════════════════
-     STEP 5 — RESULTS PREVIEW
+     STEP 5 — RESULTS
 ════════════════════════════════════════════════════ -->
 <div class="panel" id="panel-5">
-  <div class="section-title">Test Scope Preview</div>
-  <div class="info-box"><span class="ic">ℹ</span><span>This is your test scope. Run the generated <strong style="color:var(--accent)">.py script</strong> against live data to get real pass/fail results.</span></div>
+
+  <!-- Stats row -->
   <div class="results-grid">
-    <div class="rs rs-total"><div class="big" id="rs-total">—</div><div class="lbl">Total Tests</div></div>
-    <div class="rs rs-pass"><div class="big" id="rs-pass">—</div><div class="lbl">Automated</div></div>
-    <div class="rs rs-fail"><div class="big" id="rs-fail">—</div><div class="lbl">Manual</div></div>
-    <div class="rs rs-warn"><div class="big" id="rs-objs">—</div><div class="lbl">Objects</div></div>
+    <div class="rs rs-total"><div class="big" id="rs-total">—</div><div class="lbl">Total</div></div>
+    <div class="rs rs-pass"><div class="big" id="rs-pass">—</div><div class="lbl">Passed</div></div>
+    <div class="rs rs-fail"><div class="big" id="rs-fail">—</div><div class="lbl">Failed</div></div>
+    <div class="rs rs-warn"><div class="big" id="rs-errors">—</div><div class="lbl">Errors</div></div>
   </div>
+
+  <!-- Download + elapsed -->
+  <div id="results-dl-card" style="display:none;" class="dl-card" style="margin-bottom:16px;">
+    <div>
+      <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--green)">
+        📄 <span id="results-csv-name">results.csv</span>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-top:2px)" id="results-elapsed"></div>
+    </div>
+    <button class="btn btn-green" onclick="downloadResults()">⬇ Download CSV</button>
+  </div>
+
+  <!-- Filters -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="result-filters">
+    <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px" onclick="filterResults('all')"    id="f-all">All</button>
+    <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px" onclick="filterResults('PASS')"   id="f-pass">✅ Pass</button>
+    <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px" onclick="filterResults('FAIL')"   id="f-fail">❌ Fail</button>
+    <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px" onclick="filterResults('ERROR')"  id="f-error">⚠ Error</button>
+  </div>
+
+  <!-- Results table -->
   <div class="card" style="padding:0;overflow:hidden;">
     <div style="overflow-x:auto;">
-      <table><thead><tr><th>Test ID</th><th>Test Name</th><th>Category</th><th>Type</th><th>Priority</th><th>Status</th></tr></thead>
-      <tbody id="results-tbody"></tbody></table>
+      <table>
+        <thead>
+          <tr>
+            <th>Test ID</th>
+            <th>Test Name</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>AAS Value</th>
+            <th>Fabric Value</th>
+            <th>Diff</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody"></tbody>
+      </table>
     </div>
   </div>
+
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(4)">← Back</button>
     <button class="btn btn-primary" onclick="resetAll()">↺ New Configuration</button>
@@ -783,7 +824,7 @@ function goStep(n){
   document.getElementById('panel-'+n).classList.add('active');
   document.getElementById('nav-'+n).classList.add('active');
   if(n===4) buildSummary();
-  if(n===5) buildResultsPreview();
+  if(n===5) showResults();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function resetAll(){ location.reload(); }
@@ -911,258 +952,201 @@ function buildSummary(){
 }
 
 // ═══════════════════════════════════════════════════════════
-// STEP 4 GENERATE
+// STEP 4 — RUN TESTS
 // ═══════════════════════════════════════════════════════════
-async function runGenerate(){
-  const btn=document.getElementById('gen-btn');
-  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Generating…';
-  const log=document.getElementById('gen-log');
-  const prog=document.getElementById('gen-prog');
-  document.getElementById('gen-prog-wrap').style.display='block';
-  log.style.display='block'; log.innerHTML='';
-  document.getElementById('gen-downloads').style.display='none';
+let lastResults = [];
 
-  function addLog(msg,cls='li'){
-    const t=new Date().toLocaleTimeString('en-GB',{hour12:false});
-    log.innerHTML+=`<div class="ll"><span class="lt">${t}</span><span class="${cls}">${msg}</span></div>`;
-    log.scrollTop=log.scrollHeight;
+async function runTests(){
+  const btn  = document.getElementById('run-btn');
+  const log  = document.getElementById('run-log');
+  const prog = document.getElementById('run-prog');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Running tests…';
+  document.getElementById('run-prog-wrap').style.display = 'block';
+  document.getElementById('run-info').style.display = 'none';
+  log.style.display = 'block';
+  log.innerHTML = '';
+
+  function addLog(msg, cls='li'){
+    const t = new Date().toLocaleTimeString('en-GB',{hour12:false});
+    log.innerHTML += `<div class="ll"><span class="lt">${t}</span><span class="${cls}">${msg}</span></div>`;
+    log.scrollTop = log.scrollHeight;
   }
-  async function tick(pct,delay,msg,cls){ await pause(delay); prog.style.width=pct+'%'; addLog(msg,cls); }
-
-  await tick(10,200,'⟳  Validating config…','li');
-  await tick(25,350,'✓  Model: '+(v('modelName')||'—'),'lp');
-  await tick(40,300,'✓  Objects: '+Object.values(state.tags).flat().length+' configured','lp');
-  await tick(60,350,'⟳  Building test runner script…','li');
-
-  const mn=v('modelName')||'PBIModel';
-  const ts=new Date().toISOString().slice(0,10);
-  const prefix=`${mn}_${ts}`;
-  const files=[];
-  files.push({name:`${prefix}_test_runner.py`, content:buildTestRunnerScript(), mime:'text/x-python'});
-  await tick(80,300,'✓  Test runner script ready','lp');
-  files.push({name:`${prefix}_ci_workflow.yml`, content:buildCIYml(prefix), mime:'text/yaml'});
-  await tick(95,200,'✓  CI workflow ready','lp');
-  await tick(100,200,'✅  Done!','lp');
-
-  const dlDiv=document.getElementById('gen-downloads');
-  dlDiv.style.display='block'; dlDiv.innerHTML='';
-  files.forEach(f=>{
-    const c=document.createElement('div');
-    c.className='dl-card';
-    c.innerHTML=`<div><div style="font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--green)">📄 ${f.name}</div><div style="font-size:11px;color:var(--text2);margin-top:2px">${f.mime==='text/x-python'?'Python test runner — run against live sources':'GitHub Actions CI/CD workflow'}</div></div>
-    <button class="btn btn-green" onclick="downloadBlob(${JSON.stringify(f.content)},${JSON.stringify(f.name)},${JSON.stringify(f.mime)})">⬇ Download</button>`;
-    dlDiv.appendChild(c);
-  });
-
-  [1,2,3,4].forEach(n=>document.getElementById('nav-'+n).classList.add('done'));
-  document.getElementById('go-results-btn').disabled=false;
-  btn.innerHTML='✓ Re-generate'; btn.disabled=false;
-}
-
-// ═══════════════════════════════════════════════════════════
-// SCRIPT BUILDERS (unchanged from v1.1)
-// ═══════════════════════════════════════════════════════════
-function buildTestRunnerScript(){
-  const mn=v('modelName')||'PBIModel', region=v('aasRegion')||'<region>';
-  const aasServer=v('aasServer')||'<server>', aasDb=v('aasDb')||'<db>';
-  const fabWs=v('fabWorkspace')||'<ws>', fabDs=v('fabDataset')||'<ds>';
-  const tenant=v('tenantId')||'<tenant>';
-  const tol=v('tolerance')||'0.01', perf=v('perfThreshold')||'1.5';
-  const runs=v('perfRuns')||'3', sample=v('sampleSize')||'100';
-  const inclCreds=document.getElementById('out_creds').checked;
-  const needsMsal=state.auth.aas!=='user'||state.auth.fab!=='user';
-  const factList=JSON.stringify(state.tags.fact.length?state.tags.fact:['FactSales']);
-  const dimList=JSON.stringify(state.tags.dim.length?state.tags.dim:['DimCustomer','DimDate']);
-  const measList=JSON.stringify(state.tags.measure.length?state.tags.measure.map(m=>[m,m.replace(/[\[\]]/g,'')]) : [['[Total Sales]','Total Sales']]);
-  const ccList=JSON.stringify(state.tags.calcCol);
-  const aasDs=`asazure://${region}.asazure.windows.net/${aasServer}`;
-  const fabDs2=`powerbi://api.powerbi.com/v1.0/myorg/${fabWs}`;
-  function connBlock(prefix, ds, db){
-    const auth=state.auth[prefix];
-    const user=auth==='mfa'?(prefix==='aas'?v('aasMfaUser'):v('fabMfaUser'))||'<user>'
-               :auth==='sp'?(prefix==='aas'?v('aasClientId'):v('fabClientId'))||'<clientid>'
-               :(prefix==='aas'?v('aasUser'):v('fabUser'))||'<user>';
-    if(auth==='user'){
-      const val=inclCreds?`"Provider=MSOLAP;Data Source=${ds};Initial Catalog=${db};User ID=${user};Password=<password>;"`:`os.environ.get("${prefix.toUpperCase()}_CONN_STR","Provider=MSOLAP;Data Source=${ds};Initial Catalog=${db};User ID=${user};Password=<password>;")`;
-      return `${prefix.toUpperCase()}_CONN_STR = ${val}`;
-    }
-    if(auth==='mfa') return `
-def get_${prefix}_token():
-    app=msal.PublicClientApplication("7f67af8a-fedc-4b08-8b4e-aa968561d537",authority="https://login.microsoftonline.com/${tenant}")
-    r=app.acquire_token_interactive(scopes=["https://*.asazure.windows.net/.default"],login_hint="${user}")
-    if "access_token" not in r: raise Exception(r.get("error_description"))
-    return r["access_token"]
-${prefix.toUpperCase()}_CONN_STR="Provider=MSOLAP;Data Source=${ds};Initial Catalog=${db};"+f"Password={get_${prefix}_token()};Persist Security Info=True;Impersonation Level=Impersonate;"`;
-    return `
-def get_${prefix}_token():
-    app=msal.ConfidentialClientApplication("${user}",authority="https://login.microsoftonline.com/${tenant}",client_credential=os.environ.get("${prefix.toUpperCase()}_SP_SECRET","<secret>"))
-    r=app.acquire_token_for_client(scopes=["https://*.asazure.windows.net/.default"])
-    if "access_token" not in r: raise Exception(r.get("error_description"))
-    return r["access_token"]
-${prefix.toUpperCase()}_CONN_STR="Provider=MSOLAP;Data Source=${ds};Initial Catalog=${db};"+f"Password={get_${prefix}_token()};Persist Security Info=True;"`;
+  async function tick(pct, delay, msg, cls='li'){
+    await pause(delay); prog.style.width = pct+'%'; addLog(msg, cls);
   }
-  return `"""
-${mn}_test_runner.py  |  Generated ${new Date().toISOString().slice(0,10)}
-pip install pyodbc pandas tabulate colorama${needsMsal?' msal':''}
-"""
-import pyodbc,pandas as pd,time,json,sys,os
-from datetime import datetime
-from tabulate import tabulate
-from colorama import Fore,Style,init${needsMsal?'\nimport msal':''}
-init(autoreset=True)
 
-MODEL_NAME="${mn}"
-${connBlock('aas',aasDs,aasDb)}
-${connBlock('fab',fabDs2,fabDs)}
+  // Build all objects list from state.tags
+  const objects = [];
+  state.tags.fact.forEach(n    => objects.push({type:'fact',       name:n}));
+  state.tags.dim.forEach(n     => objects.push({type:'dim',        name:n}));
+  state.tags.calcTable.forEach(n=> objects.push({type:'calc_table', name:n}));
+  state.tags.measure.forEach(n => objects.push({type:'measure',    name:n}));
+  state.tags.calcCol.forEach(n => objects.push({type:'calc_column',name:n}));
 
-FACT_TABLES=${factList}
-DIM_TABLES=${dimList}
-ALL_TABLES=FACT_TABLES+DIM_TABLES
-CALC_COLS=${ccList}
-DAX_MEASURES=${measList}
-TOLERANCE=${tol}
-PERF_THRESHOLD=${perf}
-PERF_RUNS=${runs}
-SAMPLE_SIZE=${sample}
+  if(!objects.length){
+    addLog('✗  No objects loaded. Upload a CSV or add objects manually in Step 2.','lf');
+    btn.disabled=false; btn.innerHTML='▶ Run Tests Now'; return;
+  }
 
-class R:
-    def __init__(self):self.rows=[];self.p=self.f=self.e=0
-    def add(self,tid,name,status,a="",b="",d="",note=""):
-        self.rows.append({"ID":tid,"Test":name,"Status":status,"AAS":a,"Fabric":b,"Diff":d,"Note":note})
-        if status=="PASS":self.p+=1
-        elif status=="FAIL":self.f+=1
-        else:self.e+=1
-    def save(self):
-        ts=datetime.now().strftime("%Y%m%d_%H%M%S")
-        pd.DataFrame(self.rows).to_csv(f"{MODEL_NAME}_{ts}_results.csv",index=False)
-        print(f"  Saved → {MODEL_NAME}_{ts}_results.csv")
+  await tick(5, 200, `⟳  Preparing ${objects.length} objects…`);
+  await tick(10, 300, `✓  AAS: ${v('aasDb')} @ ${v('aasServer')}`, 'lp');
+  await tick(15, 200, `✓  Fabric: ${v('fabDataset')} @ ${v('fabWorkspace')}`, 'lp');
+  await tick(20, 300, '⟳  Sending to local server…');
 
-def conn(cs,label):
-    try:c=pyodbc.connect(cs,timeout=30);print(f"  {Fore.GREEN}✓{Style.RESET_ALL} {label}");return c
-    except Exception as e:print(f"  {Fore.RED}✗{Style.RESET_ALL} {label}: {e}");return None
-def qry(c,q):
-    cur=c.cursor();cur.execute(q)
-    return pd.DataFrame([list(r) for r in cur.fetchall()],columns=[d[0] for d in cur.description])
-def sc(c,q):df=qry(c,q);return df.iloc[0,0] if not df.empty else None
-def diff(a,b):
-    try:a,b=float(a),float(b);return 0.0 if a==b==0 else(float("inf") if a==0 else abs(a-b)/abs(a)*100)
-    except:return None
-def cmp(a,b,tol=None):
-    d=diff(a,b);tol=float(TOLERANCE) if tol is None else tol
-    if d is None:return"ERROR","n/a"
-    return("PASS" if d<=tol else"FAIL"),f"{d:.4f}%"
-def mk(s):return(Fore.GREEN+"✓")if s=="PASS"else(Fore.RED+"✗")if s=="FAIL"else(Fore.YELLOW+"!")
+  // Build payload
+  const payload = {
+    modelName:    v('modelName') || 'Model',
+    region:       v('aasRegion'),
+    server:       v('aasServer'),
+    database:     v('aasDb'),
+    tenantId:     v('tenantId'),
+    authType:     state.auth.aas,
+    username:     state.auth.aas==='mfa' ? v('aasMfaUser') : v('aasUser'),
+    password:     document.getElementById('aasPass')?.value || '',
+    clientId:     v('aasClientId'),
+    clientSecret: document.getElementById('aasClientSecret')?.value || '',
+    fabWorkspace: v('fabWorkspace'),
+    fabDataset:   v('fabDataset'),
+    fabAuthType:  state.auth.fab,
+    fabUser:      state.auth.fab==='mfa' ? v('fabMfaUser') : v('fabUser'),
+    fabPass:      document.getElementById('fabPass')?.value || '',
+    fabClientId:  v('fabClientId'),
+    fabClientSecret: document.getElementById('fabClientSecret')?.value || '',
+    objects: objects,
+    suites: {
+      schema:      document.getElementById('t_schema').checked,
+      row_count:   document.getElementById('t_rowcount').checked,
+      null_count:  document.getElementById('t_null').checked,
+      dax:         document.getElementById('t_dax').checked,
+      partitions:  document.getElementById('t_partition').checked,
+      performance: document.getElementById('t_perf').checked,
+      freshness:   document.getElementById('t_fresh').checked,
+      calc_cols:   document.getElementById('t_calccol').checked,
+    },
+    tolerance:      parseFloat(document.getElementById('tolerance').value || '0.01'),
+    perfRuns:       parseInt(document.getElementById('perfRuns').value || '3'),
+    perfThreshold:  parseFloat(document.getElementById('perfThreshold').value || '1.5'),
+    sampleSize:     parseInt(document.getElementById('sampleSize').value || '100'),
+  };
 
-${document.getElementById('t_rowcount').checked?`
-def test_rc(aas,fab,res):
-    print(f"\\n{'─'*55}\\n  ROW COUNTS\\n{'─'*55}")
-    for t in ALL_TABLES:
-        try:
-            a,b=sc(aas,f"SELECT COUNT(*) FROM {t}"),sc(fab,f"SELECT COUNT(*) FROM {t}")
-            s,d=cmp(a,b,0);res.add(f"RC-{t[:12]}",f"Row count: {t}",s,a,b,d)
-            print(f"  {mk(s)}{Style.RESET_ALL}  {t:<28} AAS={a}  Fabric={b}  {d}")
-        except Exception as e:res.add(f"RC-{t[:12]}",f"Row count: {t}","ERROR",note=str(e))
-`:''}
-${document.getElementById('t_dax').checked?`
-def test_dax(aas,fab,res):
-    print(f"\\n{'─'*55}\\n  DAX MEASURES\\n{'─'*55}")
-    for expr,name in DAX_MEASURES:
-        try:
-            t0=time.time()
-            a,b=sc(aas,f'EVALUATE ROW("V",{expr})'),sc(fab,f'EVALUATE ROW("V",{expr})')
-            s,d=cmp(a,b);res.add(f"DAX-{name[:12]}",f"Measure: {name}",s,round(float(a or 0),4),round(float(b or 0),4),d,f"{time.time()-t0:.2f}s")
-            print(f"  {mk(s)}{Style.RESET_ALL}  {name:<28} diff={d}")
-        except Exception as e:res.add(f"DAX-{name[:12]}",f"Measure: {name}","ERROR",note=str(e))
-`:''}
-${document.getElementById('t_schema').checked?`
-def test_schema(aas,fab,res):
-    print(f"\\n{'─'*55}\\n  SCHEMA\\n{'─'*55}")
-    for label,q in {"Tables":"SELECT [Name] FROM $SYSTEM.TMSCHEMA_TABLES ORDER BY [Name]","Measures":"SELECT [Name] FROM $SYSTEM.TMSCHEMA_MEASURES ORDER BY [Name]"}.items():
-        try:
-            a=set(qry(aas,q).iloc[:,0].astype(str));b=set(qry(fab,q).iloc[:,0].astype(str))
-            miss=a-b;extra=b-a;s="PASS" if not miss and not extra else"FAIL"
-            note=(f"Missing:{list(miss)[:3]}" if s=="FAIL" else f"{len(a)} matched")
-            res.add(f"SCH-{label[:8]}",f"Schema: {label}",s,len(a),len(b),note=note)
-            print(f"  {mk(s)}{Style.RESET_ALL}  {label:<22} {note}")
-        except Exception as e:res.add(f"SCH-{label[:8]}",f"Schema: {label}","ERROR",note=str(e))
-`:''}
-${document.getElementById('t_perf').checked?`
-def test_perf(aas,fab,res):
-    print(f"\\n{'─'*55}\\n  PERFORMANCE\\n{'─'*55}")
-    for expr,name in DAX_MEASURES[:5]:
-        try:
-            at=[];bt=[];q=f'EVALUATE ROW("V",{expr})'
-            for _ in range(PERF_RUNS):
-                t0=time.perf_counter();sc(aas,q);at.append(time.perf_counter()-t0)
-                t0=time.perf_counter();sc(fab,q);bt.append(time.perf_counter()-t0)
-            aa=sum(at)/PERF_RUNS;ba=sum(bt)/PERF_RUNS;ratio=ba/aa if aa>0 else 0
-            s="PASS" if ratio<=PERF_THRESHOLD else"FAIL"
-            res.add(f"PER-{name[:10]}",f"Perf: {name}",s,f"{aa:.3f}s",f"{ba:.3f}s",note=f"ratio={ratio:.2f}x")
-            print(f"  {mk(s)}{Style.RESET_ALL}  {name:<28} ratio={ratio:.2f}x")
-        except Exception as e:res.add(f"PER-{name[:10]}",f"Perf: {name}","ERROR",note=str(e))
-`:''}
-${document.getElementById('t_fresh').checked?`
-def test_fresh(aas,fab,res):
-    print(f"\\n{'─'*55}\\n  DATA FRESHNESS\\n{'─'*55}")
-    for t in FACT_TABLES[:2]:
-        try:
-            a,b=str(sc(aas,f"SELECT MAX(LoadDate) FROM {t}")),str(sc(fab,f"SELECT MAX(LoadDate) FROM {t}"))
-            s="PASS" if a==b else"FAIL";res.add(f"REF-{t[:10]}",f"MaxLoadDate: {t}",s,a,b)
-            print(f"  {mk(s)}{Style.RESET_ALL}  {t}  AAS={a}  Fabric={b}")
-        except Exception as e:res.add(f"REF-{t[:10]}",f"MaxLoadDate: {t}","ERROR",note=str(e))
-`:''}
+  try {
+    // Animate progress while waiting for server
+    const animInterval = setInterval(()=>{
+      const cur = parseFloat(prog.style.width)||20;
+      if(cur < 85) prog.style.width = (cur + 0.4) + '%';
+    }, 300);
 
-def main():
-    print("\\n"+"═"*60+f"\\n  {MODEL_NAME} — PBI Migration Test Runner\\n"+"═"*60)
-    aas=conn(AAS_CONN_STR,"AAS (Legacy)");fab=conn(FABRIC_CONN_STR,"Fabric (New)")
-    if not aas or not fab:sys.exit(1)
-    res=R()
-    ${document.getElementById('t_schema').checked?'test_schema(aas,fab,res)':''}
-    ${document.getElementById('t_rowcount').checked?'test_rc(aas,fab,res)':''}
-    ${document.getElementById('t_dax').checked?'test_dax(aas,fab,res)':''}
-    ${document.getElementById('t_perf').checked?'test_perf(aas,fab,res)':''}
-    ${document.getElementById('t_fresh').checked?'test_fresh(aas,fab,res)':''}
-    print("\\n"+"═"*60+f"\\n  PASSED:{res.p}  FAILED:{res.f}  ERRORS:{res.e}\\n"+"═"*60)
-    res.save();aas.close();fab.close()
-    sys.exit(0 if res.f==0 and res.e==0 else 1)
+    addLog('⟳  Connecting to AAS and Fabric…');
+    const resp = await fetch(SERVER+'/run-tests', {
+      method:  'POST',
+      headers: {'Content-Type':'application/json'},
+      body:    JSON.stringify(payload),
+      signal:  AbortSignal.timeout(300000)   // 5 min timeout
+    });
 
-if __name__=="__main__":main()
-`;}
+    clearInterval(animInterval);
+    const data = await resp.json();
 
-function buildCIYml(prefix){
-  const mn=v('modelName')||'PBIModel';
-  return `name: PBI Migration Tests – ${mn}\non:\n  schedule: [{cron: '0 6 * * 1-5'}]\n  workflow_dispatch:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with: {python-version: '3.11'}\n      - run: pip install pyodbc pandas tabulate colorama msal\n      - run: python ${prefix}_test_runner.py\n        env:\n          AAS_CONN_STR: \${{ secrets.AAS_CONN_STR }}\n          FABRIC_CONN_STR: \${{ secrets.FABRIC_CONN_STR }}\n      - if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: ${mn}-results\n          path: '${mn}_*_results.csv'\n`;
-}
+    if(data.status !== 'ok') throw new Error(data.message || 'Tests failed');
 
-// ═══════════════════════════════════════════════════════════
-// STEP 5
-// ═══════════════════════════════════════════════════════════
-function buildResultsPreview(){
-  const rows=[];
-  const add=(cond,items)=>{if(cond)items.forEach(r=>rows.push(r));};
-  add(document.getElementById('t_schema').checked,[['SCH-01','Table list comparison','Schema','auto','Critical'],['SCH-02','Measure definitions','Schema','auto','Critical']]);
-  state.tags.fact.forEach((t,i)=>add(document.getElementById('t_rowcount').checked,[[`RC-F${i+1}`,`Row count: ${t}`,'Row Count','auto','Critical']]));
-  state.tags.dim.forEach((t,i)=>add(document.getElementById('t_rowcount').checked,[[`RC-D${i+1}`,`Row count: ${t}`,'Row Count','auto','Critical']]));
-  state.tags.measure.forEach((m,i)=>add(document.getElementById('t_dax').checked,[[`DAX-${i+1}`,`Measure: ${m.replace(/[\[\]]/g,'')}`,'DAX','auto','Critical']]));
-  add(document.getElementById('t_perf').checked,[['PER-01','Performance benchmark','Perf','auto','High']]);
-  add(document.getElementById('t_fresh').checked,[['REF-01','Data freshness','Freshness','auto','Medium']]);
-  rows.push(['VIS-01','Visual regression','Visual','manual','Critical'],['SEC-01','RLS validation','Security','manual','Critical']);
-  const auto=rows.filter(r=>r[3]==='auto').length;
-  const manual=rows.filter(r=>r[3]==='manual').length;
-  document.getElementById('rs-total').textContent=rows.length;
-  document.getElementById('rs-pass').textContent=auto;
-  document.getElementById('rs-fail').textContent=manual;
-  document.getElementById('rs-objs').textContent=Object.values(state.tags).flat().length;
-  document.getElementById('results-tbody').innerHTML=rows.map(r=>{
-    const bc=r[3]==='auto'?'b-pass':'b-skip',bt=r[3]==='auto'?'⚙ Auto':'👁 Manual';
-    const pc=r[4]==='Critical'?'b-fail':r[4]==='High'?'b-warn':'b-skip';
-    return`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="badge ${bc}">${bt}</span></td><td><span class="badge ${pc}">${r[4]}</span></td><td><span class="badge b-skip">Pending</span></td></tr>`;
-  }).join('');
+    prog.style.width = '100%';
+    const s = data.summary;
+    addLog(`✓  Schema checks done`, 'lp');
+    addLog(`✓  Row counts done`, 'lp');
+    addLog(`✓  DAX measures done`, 'lp');
+    addLog(`✅  Complete in ${data.elapsed}s — ${s.passed} passed, ${s.failed} failed, ${s.errors} errors`, 'lp');
+
+    lastResults = data.results;
+    state.lastResultsCsvName = data.csvName;
+
+    await pause(400);
+    [1,2,3,4].forEach(n=>document.getElementById('nav-'+n).classList.add('done'));
+    document.getElementById('go-results-btn').disabled = false;
+    btn.innerHTML = '↺ Re-run Tests';
+    btn.disabled  = false;
+
+  } catch(err){
+    addLog(`✗  ${err.message}`, 'lf');
+    btn.innerHTML = '▶ Run Tests Now';
+    btn.disabled  = false;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════
 // UTILITIES
+// STEP 5 — REAL RESULTS
 // ═══════════════════════════════════════════════════════════
+let activeFilter = 'all';
+
+function showResults(){
+  const results = lastResults;
+  const passed  = results.filter(r=>r.status==='PASS').length;
+  const failed  = results.filter(r=>r.status==='FAIL').length;
+  const errors  = results.filter(r=>r.status==='ERROR').length;
+
+  document.getElementById('rs-total').textContent  = results.length;
+  document.getElementById('rs-pass').textContent   = passed;
+  document.getElementById('rs-fail').textContent   = failed;
+  document.getElementById('rs-errors').textContent = errors;
+
+  // Show download card
+  const dlCard = document.getElementById('results-dl-card');
+  dlCard.style.display = 'flex';
+  document.getElementById('results-csv-name').textContent = state.lastResultsCsvName || 'results.csv';
+
+  renderResultsTable(activeFilter);
+}
+
+function renderResultsTable(filter){
+  activeFilter = filter;
+  const rows = filter==='all'
+    ? lastResults
+    : lastResults.filter(r=>r.status===filter);
+
+  // Highlight filter buttons
+  ['all','PASS','FAIL','ERROR'].forEach(f=>{
+    const btn = document.getElementById('f-'+f.toLowerCase());
+    if(btn) btn.style.borderColor = f===filter ? 'var(--accent)' : '';
+  });
+
+  document.getElementById('results-tbody').innerHTML = rows.map(r=>{
+    const sc = r.status==='PASS'?'b-pass':r.status==='FAIL'?'b-fail':'b-warn';
+    const sl = r.status==='PASS'?'✅ PASS':r.status==='FAIL'?'❌ FAIL':'⚠ ERROR';
+    return `<tr>
+      <td style="white-space:nowrap">${r.id}</td>
+      <td>${r.test}</td>
+      <td><span class="badge b-skip">${r.category}</span></td>
+      <td><span class="badge ${sc}">${sl}</span></td>
+      <td style="color:var(--text2)">${r.aas_value||'—'}</td>
+      <td style="color:var(--text2)">${r.fabric_value||'—'}</td>
+      <td style="color:${r.diff&&r.diff!=='0.0000%'?'var(--yellow)':'var(--green)'}">${r.diff||'—'}</td>
+      <td style="color:var(--text3);font-size:11px">${r.note||''}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterResults(f){
+  renderResultsTable(f);
+}
+
+async function downloadResults(){
+  try {
+    const resp = await fetch(SERVER+'/download-results');
+    if(!resp.ok) throw new Error('Download failed');
+    const blob = await resp.blob();
+    const name = state.lastResultsCsvName || 'results.csv';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  } catch(e){
+    alert('Could not download results. Make sure extract_server.py is still running.');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// UTILITIES
 function downloadBlob(content,filename,mime){
   const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([content],{type:mime})),download:filename});
   document.body.appendChild(a);a.click();document.body.removeChild(a);
