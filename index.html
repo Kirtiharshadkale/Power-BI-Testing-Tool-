@@ -1067,6 +1067,10 @@ async function runTests(){
     btn.innerHTML = '↺ Re-run Tests';
     btn.disabled  = false;
 
+    // Auto-navigate to results and render
+    await pause(600);
+    goStep(5);
+
   } catch(err){
     addLog(`✗  ${err.message}`, 'lf');
     btn.innerHTML = '▶ Run Tests Now';
